@@ -68,7 +68,7 @@ export const SHOWCASE_CSS = `
   .sc-cropper__zoom { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; color: var(--sc-muted); }
   .sc-cropper__zoom input { flex: 1; accent-color: var(--sc-accent); }
 
-  .sc-preview { position: sticky; top: 1rem; }
+  @media (min-width: 861px) { .sc-preview { position: sticky; top: 1rem; } }
   .sc-card { background: #fff; border-radius: var(--sc-radius); box-shadow: var(--sc-shadow); overflow: hidden; display: flex; flex-direction: column; }
   .sc-card__thumb { aspect-ratio: 16 / 9; background: linear-gradient(135deg, #CCFBF1, #99F6E4 55%, #5EEAD4); overflow: hidden; }
   .sc-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
