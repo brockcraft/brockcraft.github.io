@@ -266,7 +266,7 @@ export const GALLERY_CSS = `
   .sc-search { font: inherit; font-size: 1rem; padding: 0.6rem 0.9rem; border: 1px solid #D1D5DB; border-radius: 999px; min-width: min(100%, 320px); }
   .sc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; align-items: start; }
   .sc-card--button { font: inherit; text-align: left; color: inherit; border: 0; padding: 0; width: 100%; cursor: pointer; }
-  .sc-card--button:focus-visible { outline: 3px solid #5EEAD4; outline-offset: 3px; }
+  .sc-card--button:focus-visible { outline: 3px solid #C4B5FD; outline-offset: 3px; }
   .sc-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,0.55); backdrop-filter: blur(4px); z-index: 200; }
   .sc-modal-wrap { position: fixed; inset: 0; z-index: 201; display: flex; align-items: center; justify-content: center; padding: 1rem; }
   .sc-modal { background: #fff; border-radius: 16px; box-shadow: 0 24px 80px rgba(0,0,0,0.25); width: min(760px, 100%); max-height: 92vh; overflow-y: auto; }
@@ -277,6 +277,6 @@ export const GALLERY_CSS = `
   .sc-modal__close { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #E5E7EB; background: #fff; cursor: pointer; font-size: 0.9rem; }
   .sc-modal__summary { font-size: 1.05rem; color: #374151; margin: 0; line-height: 1.45; }
   .sc-modal__meta { margin: 0; font-size: 0.9rem; color: #374151; }
-  .sc-modal__meta span { font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; color: #0F766E; margin-right: 0.4rem; }
+  .sc-modal__meta span { font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; color: #7C3AED; margin-right: 0.4rem; }
   .sc-modal__text { margin: 0; line-height: 1.6; color: #1F2937; white-space: pre-line; }
 `;

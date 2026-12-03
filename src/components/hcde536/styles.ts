@@ -2,9 +2,9 @@
 // Same approach as the 530 gallery: one CSS string injected by the component.
 export const SHOWCASE_CSS = `
   .sc {
-    --sc-accent: #0F766E;
-    --sc-accent-dark: #115E59;
-    --sc-accent-soft: #CCFBF1;
+    --sc-accent: #7C3AED;
+    --sc-accent-dark: #5B21B6;
+    --sc-accent-soft: #EDE9FE;
     --sc-text: #111827;
     --sc-muted: #6B7280;
     --sc-border: #E5E7EB;
@@ -27,9 +27,9 @@ export const SHOWCASE_CSS = `
   .sc-panel h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
   .sc-panel p { margin: 0 0 1rem; line-height: 1.5; color: #374151; }
 
-  .sc-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font: inherit; font-weight: 700; font-size: 0.95rem; padding: 0.65rem 1.1rem; border-radius: 999px; border: 1px solid var(--sc-border); background: #fff; color: var(--sc-text); cursor: pointer; }
+  .sc-button { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font: inherit; font-weight: 700; font-size: 0.95rem; padding: 0.65rem 1.1rem; border-radius: 999px; border: 1px solid var(--sc-border); background: #fff; color: var(--sc-text); cursor: pointer; }
   .sc-button:hover { border-color: var(--sc-accent); }
-  .sc-button:focus-visible, .sc-link-button:focus-visible, .sc input:focus-visible, .sc textarea:focus-visible, .sc-cropper__frame:focus-visible { outline: 3px solid #5EEAD4; outline-offset: 2px; }
+  .sc-button:focus-visible, .sc-link-button:focus-visible, .sc input:focus-visible, .sc textarea:focus-visible, .sc-cropper__frame:focus-visible { outline: 3px solid #C4B5FD; outline-offset: 2px; }
   .sc-button--primary { background: var(--sc-accent); border-color: var(--sc-accent); color: #fff; }
   .sc-button--primary:hover { background: var(--sc-accent-dark); }
   .sc-link-button { font: inherit; background: none; border: 0; color: var(--sc-accent-dark); text-decoration: underline; cursor: pointer; padding: 0 0.25rem; margin-left: 0.5rem; }
@@ -39,7 +39,7 @@ export const SHOWCASE_CSS = `
   .sc-alert ul { margin: 0; padding-left: 1.1rem; }
   .sc-alert--error { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
   .sc-alert--warn { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; }
-  .sc-alert--ok { background: #F0FDFA; border: 1px solid #99F6E4; color: #115E59; }
+  .sc-alert--ok { background: #F5F3FF; border: 1px solid #DDD6FE; color: #5B21B6; }
 
   .sc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 2rem; align-items: start; }
   @media (max-width: 860px) { .sc-layout { grid-template-columns: 1fr; } .sc-preview { order: -1; } }
@@ -70,7 +70,7 @@ export const SHOWCASE_CSS = `
 
   @media (min-width: 861px) { .sc-preview { position: sticky; top: 1rem; } }
   .sc-card { background: #fff; border-radius: var(--sc-radius); box-shadow: var(--sc-shadow); overflow: hidden; display: flex; flex-direction: column; }
-  .sc-card__thumb { aspect-ratio: 16 / 9; background: linear-gradient(135deg, #CCFBF1, #99F6E4 55%, #5EEAD4); overflow: hidden; }
+  .sc-card__thumb { aspect-ratio: 16 / 9; background: linear-gradient(135deg, #EDE9FE, #DDD6FE 55%, #C4B5FD); overflow: hidden; }
   .sc-card__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .sc-card__body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; }
   .sc-card__student { font-size: 0.8rem; font-weight: 700; color: var(--sc-accent); text-transform: uppercase; letter-spacing: 0.04em; }
