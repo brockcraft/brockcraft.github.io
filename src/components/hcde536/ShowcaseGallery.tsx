@@ -6,7 +6,7 @@ import { SHOWCASE_CSS } from "./styles";
 
 // Reads public.showcase_public: published, unhidden rows with public columns only.
 
-interface PublicEntry {
+export interface PublicEntry {
   id: string;
   title: string;
   display_name: string | null;
@@ -21,12 +21,23 @@ interface PublicEntry {
 
 const COLUMNS = "id,title,display_name,summary,description,setting,image_path,image_alt,image_credit,project_url";
 
-function nameOf(e: PublicEntry) {
+export function nameOf(e: PublicEntry) {
   return e.display_name?.trim() || `${COURSE_LABEL} student`;
 }
 
-function Card({ entry, onOpen, reduceMotion }: { entry: PublicEntry; onOpen: () => void; reduceMotion: boolean }) {
-  const img = showcaseImageUrl(entry.image_path);
+// imgSrc overrides image_path, for the unsaved preview on the submit page.
+export function Card({
+  entry,
+  onOpen,
+  reduceMotion,
+  imgSrc,
+}: {
+  entry: PublicEntry;
+  onOpen: () => void;
+  reduceMotion: boolean;
+  imgSrc?: string | null;
+}) {
+  const img = imgSrc !== undefined ? imgSrc : showcaseImageUrl(entry.image_path);
   return (
     <motion.button
       type="button"
@@ -49,8 +60,18 @@ function Card({ entry, onOpen, reduceMotion }: { entry: PublicEntry; onOpen: () 
   );
 }
 
-function Detail({ entry, onClose, reduceMotion }: { entry: PublicEntry; onClose: () => void; reduceMotion: boolean }) {
-  const img = showcaseImageUrl(entry.image_path);
+export function Detail({
+  entry,
+  onClose,
+  reduceMotion,
+  imgSrc,
+}: {
+  entry: PublicEntry;
+  onClose: () => void;
+  reduceMotion: boolean;
+  imgSrc?: string | null;
+}) {
+  const img = imgSrc !== undefined ? imgSrc : showcaseImageUrl(entry.image_path);
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -203,7 +224,7 @@ export default function ShowcaseGallery() {
   );
 }
 
-const GALLERY_CSS = `
+export const GALLERY_CSS = `
   .sc-toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 0 0 1.5rem; }
   .sc-search { font: inherit; font-size: 1rem; padding: 0.6rem 0.9rem; border: 1px solid #D1D5DB; border-radius: 999px; min-width: min(100%, 320px); }
   .sc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; align-items: start; }
