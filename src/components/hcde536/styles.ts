@@ -76,5 +76,4 @@ export const SHOWCASE_CSS = `
   .sc-card__student { font-size: 0.8rem; font-weight: 700; color: var(--sc-accent); text-transform: uppercase; letter-spacing: 0.04em; }
   .sc-card__title { font-size: 1.05rem; margin: 0; line-height: 1.3; }
   .sc-card__summary { font-size: 0.9rem; color: #4B5563; margin: 0; line-height: 1.45; }
-  .sc-card--preview { pointer-events: none; }
 `;

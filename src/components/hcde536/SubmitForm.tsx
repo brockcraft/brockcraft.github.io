@@ -1,8 +1,10 @@
 import type { Session } from "@supabase/supabase-js";
+import { AnimatePresence, LayoutGroup, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { countWords, showcaseImageUrl, supabase, SHOWCASE_BUCKET } from "../../lib/supabase";
 import { COLLECTION, COURSE, COURSE_LABEL, LIMITS, SHOWCASE_PATH, SUBMIT_PATH, TERM } from "./config";
 import { clampCrop, loadImage, renderCrop, type Crop } from "./cropImage";
+import { Card, Detail, GALLERY_CSS, type PublicEntry } from "./ShowcaseGallery";
 import { SHOWCASE_CSS } from "./styles";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -201,17 +203,27 @@ function PhotoCropper({
 // ─── Card preview ─────────────────────────────────────────────────────────────
 
 function CardPreview({ fields, photoSrc }: { fields: Fields; photoSrc: string | null }) {
-  const name =
-    fields.consent_show_name && fields.display_name?.trim() ? fields.display_name.trim() : `${COURSE_LABEL} student`;
+  const reduceMotion = useReducedMotion() ?? false;
+  const [open, setOpen] = useState(false);
+  const entry: PublicEntry = {
+    id: "preview",
+    title: fields.title?.trim() || "Project title",
+    display_name: fields.consent_show_name ? fields.display_name : null,
+    summary: fields.summary?.trim() || "Your one-line summary appears here.",
+    description: fields.description?.trim() || "Your description appears here.",
+    setting: fields.setting?.trim() || null,
+    image_path: null,
+    image_alt: fields.image_alt,
+    image_credit: fields.image_credit?.trim() || null,
+    project_url: fields.project_url?.trim() || null,
+  };
   return (
-    <div className="sc-card sc-card--preview" aria-hidden>
-      <div className="sc-card__thumb">{photoSrc ? <img src={photoSrc} alt="" /> : null}</div>
-      <div className="sc-card__body">
-        <span className="sc-card__student">{name}</span>
-        <h3 className="sc-card__title">{fields.title || "Project title"}</h3>
-        <p className="sc-card__summary">{fields.summary || "Your one-line summary appears here."}</p>
-      </div>
-    </div>
+    <LayoutGroup id="sc-preview">
+      <Card entry={entry} imgSrc={photoSrc} onOpen={() => setOpen(true)} reduceMotion={reduceMotion} />
+      <AnimatePresence>
+        {open && <Detail entry={entry} imgSrc={photoSrc} onClose={() => setOpen(false)} reduceMotion={reduceMotion} />}
+      </AnimatePresence>
+    </LayoutGroup>
   );
 }
 
@@ -446,7 +458,7 @@ export default function SubmitForm() {
 
   return (
     <div className="sc sc--submit">
-      <style>{SHOWCASE_CSS}</style>
+      <style>{SHOWCASE_CSS + GALLERY_CSS}</style>
       <header className="sc-header">
         <p className="sc-kicker">{COURSE_LABEL} final project showcase</p>
         <h1>Add your project to the showcase</h1>
@@ -737,6 +749,7 @@ export default function SubmitForm() {
 
             <aside className="sc-preview">
               <p className="sc-label">Card preview</p>
+              <p className="sc-muted">Select the card to see the full view.</p>
               <CardPreview fields={fields} photoSrc={previewSrc} />
             </aside>
           </div>
