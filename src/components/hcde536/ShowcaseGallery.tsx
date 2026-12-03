@@ -65,11 +65,13 @@ export function Detail({
   onClose,
   reduceMotion,
   imgSrc,
+  editHref,
 }: {
   entry: PublicEntry;
   onClose: () => void;
   reduceMotion: boolean;
   imgSrc?: string | null;
+  editHref?: string;
 }) {
   const img = imgSrc !== undefined ? imgSrc : showcaseImageUrl(entry.image_path);
   useEffect(() => {
@@ -125,6 +127,11 @@ export function Detail({
               </a>
             )}
             {entry.image_credit && <p className="sc-muted">Photo: {entry.image_credit}</p>}
+            {editHref && (
+              <a className="sc-button" href={editHref}>
+                Edit my project
+              </a>
+            )}
           </div>
         </motion.div>
       </div>
@@ -138,6 +145,24 @@ export default function ShowcaseGallery() {
   const [error, setError] = useState(false);
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState<PublicEntry | null>(null);
+  const [myId, setMyId] = useState<string | null>(null);
+
+  // If the visitor is signed in, find their own entry so we can offer an edit link.
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      const uid = data.session?.user.id;
+      if (!uid) return;
+      supabase
+        .from("showcase_entries")
+        .select("id")
+        .eq("user_id", uid)
+        .eq("course", COURSE)
+        .eq("term", TERM)
+        .eq("collection", COLLECTION)
+        .maybeSingle()
+        .then(({ data: row }) => setMyId(row?.id ?? null));
+    });
+  }, []);
 
   useEffect(() => {
     supabase
@@ -174,6 +199,9 @@ export default function ShowcaseGallery() {
           Final projects from HCDE 536, Interaction Design and Prototyping, at the University of Washington. Select a
           project to read more.
         </p>
+        <a className="sc-button sc-header__edit" href={SUBMIT_PATH}>
+          {myId ? "Edit my project" : "Add or edit my project"}
+        </a>
       </header>
 
       {entries && entries.length > 0 && (
@@ -217,7 +245,15 @@ export default function ShowcaseGallery() {
         </ul>
         {entries && entries.length > 0 && shown.length === 0 && <p className="sc-muted">No projects match your search.</p>}
         <AnimatePresence>
-          {open && <Detail key={open.id} entry={open} onClose={() => setOpen(null)} reduceMotion={reduceMotion} />}
+          {open && (
+            <Detail
+              key={open.id}
+              entry={open}
+              onClose={() => setOpen(null)}
+              reduceMotion={reduceMotion}
+              editHref={open.id === myId ? SUBMIT_PATH : undefined}
+            />
+          )}
         </AnimatePresence>
       </LayoutGroup>
     </div>
@@ -225,6 +261,7 @@ export default function ShowcaseGallery() {
 }
 
 export const GALLERY_CSS = `
+  .sc-header__edit { margin-top: 0.25rem; text-decoration: none; }
   .sc-toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 0 0 1.5rem; }
   .sc-search { font: inherit; font-size: 1rem; padding: 0.6rem 0.9rem; border: 1px solid #D1D5DB; border-radius: 999px; min-width: min(100%, 320px); }
   .sc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; align-items: start; }
