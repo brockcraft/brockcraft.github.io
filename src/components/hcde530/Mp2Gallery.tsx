@@ -1,5 +1,6 @@
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { supabase } from "../../lib/supabase";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -16,6 +17,7 @@ interface RawSubmission {
   title?: string | null;
   image?: string | null;
   project_url?: string | null;
+  image_alt?: string | null;
 }
 
 type TrackLabel = "Design" | "Research" | "Both";
@@ -34,6 +36,7 @@ interface Project {
   platform_raw: string;
   platform_tags: string[];
   image: string | null;
+  image_alt: string | null;
   project_url: string | null;
 }
 
@@ -104,8 +107,55 @@ function transformSubmission(raw: RawSubmission): Project {
     platform_raw: raw.platform ?? "",
     platform_tags: extractPlatformTags(raw.platform ?? ""),
     image: raw.image ?? null,
+    image_alt: raw.image_alt ?? null,
     project_url: raw.project_url ?? null,
   };
+}
+
+// ─── Data loading ─────────────────────────────────────────────────────────────
+// Entries live in the site database (public.showcase_public). The JSON file is
+// kept as a fallback in case the database can't be reached.
+
+interface DbRow {
+  legacy_id: string | null;
+  title: string;
+  image_path: string | null;
+  image_alt: string | null;
+  project_url: string | null;
+  extra: Partial<Omit<RawSubmission, "submission_id" | "title" | "image" | "project_url">>;
+}
+
+async function loadFromDb(): Promise<RawSubmission[]> {
+  const { data, error } = await supabase
+    .from("showcase_public")
+    .select("legacy_id,title,image_path,image_alt,project_url,extra")
+    .eq("course", "hcde530")
+    .eq("term", "sp26")
+    .eq("collection", "mp2");
+  if (error) throw error;
+  const rows = (data ?? []) as DbRow[];
+  if (rows.length === 0) throw new Error("No rows");
+  return rows.map((r) => ({
+    submission_id: r.legacy_id ?? "",
+    first_name: r.extra.first_name ?? "",
+    last_name: r.extra.last_name ?? "",
+    problem: r.extra.problem ?? "",
+    audience: r.extra.audience ?? "",
+    data: r.extra.data ?? "",
+    track: r.extra.track ?? "",
+    platform: r.extra.platform ?? "",
+    rationale: r.extra.rationale ?? "",
+    title: r.title,
+    image: r.image_path,
+    image_alt: r.image_alt,
+    project_url: r.project_url,
+  }));
+}
+
+async function loadFromJson(): Promise<RawSubmission[]> {
+  const r = await fetch("/data/mp2_submissions.json");
+  if (!r.ok) throw new Error(`Failed to load: ${r.status}`);
+  return r.json();
 }
 
 // ─── Clusters ─────────────────────────────────────────────────────────────────
@@ -804,7 +854,7 @@ function ProjectCard({ project, onClick, reduceMotion }: ProjectCardProps) {
         <div className="mp2-card__thumb">
           <img
             src={project.image}
-            alt={`${project.student_name} project`}
+            alt={project.image_alt ?? `${project.student_name} project`}
             loading="lazy"
             decoding="async"
           />
@@ -894,7 +944,7 @@ function ProjectModal({ project, onClose, reduceMotion }: ProjectModalProps) {
             <div className="mp2-modal__thumb">
               <img
                 src={project.image}
-                alt={`${project.student_name} project`}
+                alt={project.image_alt ?? `${project.student_name} project`}
                 decoding="async"
               />
             </div>
@@ -1094,11 +1144,8 @@ export default function Mp2Gallery() {
   const scrollYRef = useRef(0);
 
   useEffect(() => {
-    fetch("/data/mp2_submissions.json")
-      .then((r) => {
-        if (!r.ok) throw new Error(`Failed to load: ${r.status}`);
-        return r.json();
-      })
+    loadFromDb()
+      .catch(() => loadFromJson())
       .then((data: RawSubmission[]) => {
         const sorted = [...data].sort((a, b) =>
           a.last_name.localeCompare(b.last_name)
