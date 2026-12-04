@@ -1,0 +1,59 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+// From the old Squarespace “Readings & Resources” page (copied 4 Dec 2026). Not in the menu.
+// The old Amazon links carried someone else’s affiliate tag, so books are listed without links.
+const design = [
+  { title: "The Design of Everyday Things", author: "Don Norman", note: "The most important introduction to design and interaction. Clear, accessible and foundational." },
+  { title: "Designing Interactions", author: "Bill Moggridge", note: "Interviews and histories of key products in interaction design from a co-founder of IDEO." },
+  { title: "Universal Principles of Design", author: "William Lidwell, Kritina Holden, Jill Butler", note: "One hundred design principles, from accessibility to the weakest link. A good reference in the thick of a project." },
+  { title: "About Face: The Essentials of Interaction Design", author: "Alan Cooper et al.", note: "A readable introduction to the main methods and techniques of interaction design." },
+  { title: "Change by Design", author: "Tim Brown", note: "How designers reframe and solve problems, and how that practice applies to organizations." },
+  { title: "Designing Interfaces", author: "Jenifer Tidwell", note: "A handy reference of interface design patterns." },
+  { title: "Sketching User Experiences", author: "Bill Buxton", note: "On the practice of designing for interaction and experience. It was very useful in my doctoral research." },
+];
+
+const theory = [
+  { title: "The Culture Industry", author: "Theodor Adorno, Max Horkheimer" },
+  { title: "Software Takes Command", author: "Lev Manovich" },
+];
+---
+
+<SiteLayout title="Readings | Brock Craft" description="Books on design, interaction and design theory that Brock Craft recommends to students and colleagues.">
+  <div class="wrap page-head">
+    <h1>Readings</h1>
+    <p>Books on design and interaction that I recommend most often to students and colleagues.</p>
+  </div>
+  <div class="wrap rd">
+    <section aria-labelledby="h-design">
+      <h2 id="h-design">Design and interaction</h2>
+      <ul>
+        {design.map((b) => (
+          <li>
+            <b>{b.title}</b> <span class="rd-by">{b.author}</span>
+            <p>{b.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section aria-labelledby="h-theory">
+      <h2 id="h-theory">Design and critical theory</h2>
+      <ul>
+        {theory.map((b) => (
+          <li><b>{b.title}</b> <span class="rd-by">{b.author}</span></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .rd section { padding-top: 22px; max-width: 76ch; }
+  .rd h2 { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 8px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .rd ul { list-style: none; margin: 0; padding: 0; }
+  .rd li { padding: 8px 0; }
+  .rd b { font-weight: 600; }
+  .rd-by { color: var(--muted); }
+  .rd-by::before { content: "· "; }
+  .rd p { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
+</style>

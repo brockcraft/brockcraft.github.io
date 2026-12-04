@@ -1,0 +1,66 @@
+{
+  "source": "brockcraft.com/studentwork (Squarespace), copied 4 Dec 2026",
+  "program": "MA Information Experience Design, Royal College of Art",
+  "students": [
+    {
+      "name": "Michaela French",
+      "note": "PhD candidate",
+      "url": "http://michaelafrench.com",
+      "image": "images/michaela-french.jpg"
+    },
+    {
+      "name": "Yiyun Kang",
+      "note": "PhD candidate",
+      "url": "http://yiyunkang.com/",
+      "image": "images/yiyun-kang.png"
+    },
+    {
+      "name": "Francesco Tacchini",
+      "note": "",
+      "url": "http://cargocollective.com/ruffnuff/Electronics",
+      "image": "images/francesco-tacchini.png"
+    },
+    {
+      "name": "Michael Pecirno",
+      "note": "",
+      "url": "http://michaelpecirno.com",
+      "image": "images/michael-pecirno.jpg"
+    },
+    {
+      "name": "William Fairbrother",
+      "note": "",
+      "url": "http://www.williamfairbrother.co.uk/Observation",
+      "image": "images/william-fairbrother.jpg"
+    },
+    {
+      "name": "Jiayu Liu",
+      "note": "",
+      "url": "http://jiayuliudesign.com/",
+      "image": "images/jiayu-liu.png"
+    },
+    {
+      "name": "David Hedberg",
+      "note": "",
+      "url": "http://www.davidhedberg.info/",
+      "image": "images/david-hedberg.png"
+    },
+    {
+      "name": "Emily Groves",
+      "note": "",
+      "url": "http://emilygroves.co.uk/",
+      "image": "images/emily-groves.png"
+    },
+    {
+      "name": "Francesca Perona",
+      "note": "",
+      "url": "http://www.francescaperona.com/",
+      "image": "images/francesca-perona.jpg"
+    },
+    {
+      "name": "Andreas Koller",
+      "note": "",
+      "url": "http://andreaskoller.com/",
+      "image": "images/andreas-koller.jpg"
+    }
+  ]
+}
