@@ -1,7 +1,7 @@
 // Content for /teaching-publications.
 // Courses and publications follow “Brock Craft - CV 2026” (Google Drive, Admin/Awards and Reviews/Current CV).
 // Courses are listed once each, even when taught many times or renumbered.
-// Links: DOI or publisher page where the CV gives one, otherwise the old Mendeley entry where there was one.
+// Links: DOI (from the CV or Crossref) or publisher page. Mendeley links were dropped: Mendeley retired them.
 
 export const courses: { institution: string; items: string[] }[] = [
   {
@@ -67,50 +67,49 @@ export interface Publication {
   url?: string;
 }
 
-const M = "http://www.mendeley.com/c/";
 const RLT = "https://doi.org/10.3402/rlt.";
 
 export const publicationGroups: { heading: string; items: Publication[] }[] = [
   {
     heading: "Conference papers",
     items: [
-      { authors: "Craft, B., Lande, M.", year: "2026", title: "Deal Me In: A Card Game for Aligning Assessments in Project-Based Learning and Human-Centered Engineering Courses", venue: "ASEE Annual Conference & Exposition, Charlotte, NC (in press)" },
-      { authors: "Ali, H., Craft, B., Hargrove-Leak, S. C., Korsunskiy, E., Lande, M., Pagano, A., Parks, T., Shehab, S., Vargas-Ordóñez, C.", year: "2026", title: "Positioning Human-Centered Engineering Within Engineering Education: Presenting a Picture of an Emerging Discipline", venue: "ASEE Annual Conference & Exposition, Charlotte, NC (in press)" },
-      { authors: "Craft, B., Pagano, A., Shehab, S., Vargas, C., Ali, H., Lande, M., Ayoub, G., Dziallas, S., Parks, T.", year: "2025", title: "Advancing Human-Centered Engineering (HCE): A Framework for Defining and Building the Emerging Discipline", venue: "ASEE Annual Conference & Exposition, Montreal" },
-      { authors: "Parks, T., Pagano, A., Shehab, S., Craft, B.", year: "2025", title: "Using a human-centered engineering design mapping tool to inform ABET accreditation for an existing engineering design program", venue: "ASEE Annual Conference & Exposition, Montreal" },
-      { authors: "Olson, W., Desjardins, A., Craft, B.", year: "2025", title: "Inner Ear Shorts: Collecting and Living with Data", venue: "CHI 2025, Yokohama" },
-      { authors: "Desjardins, A., Olson, W., Craft, B.", year: "2023", title: "The Inner Ear: Capturing and Physicalizing Home Vibrations", venue: "DIS 2023, Pittsburgh" },
-      { authors: "Olson, W., Desjardins, A., Craft, B.", year: "2023", title: "Exposing Tensions in Documentary Filmmaking for Design Research: The Inner Ear Shorts", venue: "DIS 2023, Pittsburgh" },
+      { authors: "Craft, B., Lande, M.", year: "2026", title: "Deal Me In: A Card Game for Aligning Assessments in Project-Based Learning and Human-Centered Engineering Courses", venue: "ASEE Annual Conference & Exposition, Charlotte, NC (in press)", url: "https://doi.org/10.18260/1-2--61284" },
+      { authors: "Ali, H., Craft, B., Hargrove-Leak, S. C., Korsunskiy, E., Lande, M., Pagano, A., Parks, T., Shehab, S., Vargas-Ordóñez, C.", year: "2026", title: "Positioning Human-Centered Engineering Within Engineering Education: Presenting a Picture of an Emerging Discipline", venue: "ASEE Annual Conference & Exposition, Charlotte, NC (in press)", url: "https://doi.org/10.18260/1-2--60503" },
+      { authors: "Craft, B., Pagano, A., Shehab, S., Vargas, C., Ali, H., Lande, M., Ayoub, G., Dziallas, S., Parks, T.", year: "2025", title: "Advancing Human-Centered Engineering (HCE): A Framework for Defining and Building the Emerging Discipline", venue: "ASEE Annual Conference & Exposition, Montreal", url: "https://doi.org/10.18260/1-2--57578" },
+      { authors: "Parks, T., Pagano, A., Shehab, S., Craft, B.", year: "2025", title: "Using a human-centered engineering design mapping tool to inform ABET accreditation for an existing engineering design program", venue: "ASEE Annual Conference & Exposition, Montreal", url: "https://doi.org/10.18260/1-2--57460" },
+      { authors: "Olson, W., Desjardins, A., Craft, B.", year: "2025", title: "Inner Ear Shorts: Collecting and Living with Data", venue: "CHI 2025, Yokohama", url: "https://doi.org/10.1145/3706598.3713525" },
+      { authors: "Desjardins, A., Olson, W., Craft, B.", year: "2023", title: "The Inner Ear: Capturing and Physicalizing Home Vibrations", venue: "DIS 2023, Pittsburgh", url: "https://doi.org/10.1145/3563657.3596070" },
+      { authors: "Olson, W., Desjardins, A., Craft, B.", year: "2023", title: "Exposing Tensions in Documentary Filmmaking for Design Research: The Inner Ear Shorts", venue: "DIS 2023, Pittsburgh", url: "https://doi.org/10.1145/3563703.3596633" },
       { authors: "Fass, J., Craft, B., Fox, T.", year: "2020", title: "Making as Pedagogical Practice in HCI: From Artefacts to Theory Building", venue: "CHI 2020, Honolulu" },
       { authors: "Rosner, D. K., Shorey, S., Craft, B., Remick, H.", year: "2018", title: "Making Core Memory: Design Inquiry into Gendered Legacies of Engineering and Craftwork", venue: "CHI 2018, Montréal", url: "https://doi.org/10.1145/3173574.3174105" },
       { authors: "Craft, B., Emerson, R., Scott, T.", year: "2016", title: "Using Pedagogic Design Patterns for Teaching and Learning Information Visualization", venue: "IEEE VIS 2016, Baltimore" },
-      { authors: "Avramides, K., Craft, B., Luckin, R., Read, J. C.", year: "2012", title: "Working with teenagers to design technology that supports learning about energy in informal contexts", venue: "International Conference of the Learning Sciences, Sydney", url: `${M}4632236013/p/490441/avramides-2012-working-with-teenagers-to-design-technology-that-supports-learning-about-energy-in-informal-contexts/` },
-      { authors: "Craft, B., Avramides, K., Luckin, R., Reimann, P.", year: "2012", title: "Software Supported Teacher-led Inquiry: Enhancing Innovation Through ‘Backoffice’ ICT", venue: "Association for Teacher Education in Europe Winter Conference, Coimbra", url: `${M}4632233433/p/490441/craft-software-supported-teacher-led-inquiry-enhancing-innovation-through-backoffice-ict/` },
-      { authors: "Avramides, K., Craft, B., Luckin, R.", year: "2012", title: "From kinetic energy to climate change: Design of technology to link school science to personal energy consumption", venue: "WWW 2012 Workshop: Emerging Web Technologies, Facing the Future of Education, Lyon", url: `${M}4632232963/p/490441/avramides-2012-from-kinetic-energy-to-climate-change-design-of-technology-to-link-school-science-to-personal-energy-consumption/` },
-      { authors: "Bower, M., Craft, B., Laurillard, D., Masterman, L.", year: "2011", title: "Using the Learning Designer to develop a conceptual framework for linking learning design tools and systems", venue: "6th International LAMS & Learning Design Conference, Sydney", url: `${M}4632234523/p/490441/bower-2011-using-the-learning-designer-to-develop-a-conceptual-framework-for-linking-learning-design-tools-and-systems/` },
+      { authors: "Avramides, K., Craft, B., Luckin, R., Read, J. C.", year: "2012", title: "Working with teenagers to design technology that supports learning about energy in informal contexts", venue: "International Conference of the Learning Sciences, Sydney" },
+      { authors: "Craft, B., Avramides, K., Luckin, R., Reimann, P.", year: "2012", title: "Software Supported Teacher-led Inquiry: Enhancing Innovation Through ‘Backoffice’ ICT", venue: "Association for Teacher Education in Europe Winter Conference, Coimbra" },
+      { authors: "Avramides, K., Craft, B., Luckin, R.", year: "2012", title: "From kinetic energy to climate change: Design of technology to link school science to personal energy consumption", venue: "WWW 2012 Workshop: Emerging Web Technologies, Facing the Future of Education, Lyon" },
+      { authors: "Bower, M., Craft, B., Laurillard, D., Masterman, L.", year: "2011", title: "Using the Learning Designer to develop a conceptual framework for linking learning design tools and systems", venue: "6th International LAMS & Learning Design Conference, Sydney" },
       { authors: "Laurillard, D., Masterman, L., Magoulas, G., Charlton, P., Manton, M., Ljubojevic, D., Craft, B., Pujadas, R.", year: "2010", title: "Supporting innovative teaching with an intelligent collaborative design environment", venue: "Workshop at ALT-C 2010, Nottingham" },
-      { authors: "Craft, B.", year: "2009", title: "Sketching Interviews: A Method to Elicit Internal Representations for the Design of Learning Support Systems", venue: "ALT-C 2009, Manchester", url: `${M}1779927991/p/490441/craft-2009-sketching-interviews-a-method-to-elicit-internal-representations-for-the-design-of-learning-support-systems/` },
-      { authors: "Craft, B., Cairns, P.", year: "2009", title: "Sketching Sketching: Outlines of a Collaborative Design Method", venue: "British HCI 2009, Cambridge", url: `${M}4631843413/p/490441/craft-2009-sketching-sketching--outlines-of-a-collaborative-design-method/` },
-      { authors: "Craft, B., Cairns, P.", year: "2008", title: "Directions for Methodological Research in Information Visualization", venue: "12th International Conference on Information Visualisation, London", url: `${M}4631843503/p/490441/craft-2008-directions-for-methodological-research-in-information-visualization/` },
-      { authors: "Faisal, S., Craft, B., Cairns, P., Blandford, A.", year: "2008", title: "Internalization, Qualitative Methods, and Evaluation", venue: "BELIV ’08, CHI 2008 Workshop, Florence", url: `${M}4631843383/p/490441/faisal-2008-internalization-qualitative-methods-and-evaluation/` },
-      { authors: "Craft, B., Cairns, P.", year: "2006", title: "Using Sketching to Aid the Collaborative Design of Information Visualisation Software: A Case Study", venue: "HWID ’06: Human Work Interaction Design, Madeira" },
-      { authors: "Craft, B., Cairns, P.", year: "2005", title: "Beyond Guidelines: What Can We Learn from the Visual Information-Seeking Mantra?", venue: "Information Visualisation 2005, London" },
-      { authors: "Attfield, S., Blandford, A., Craft, B.", year: "2004", title: "Task Embedded Visualisation: The Design for an Interactive IR Results Display for Journalists", venue: "Information Visualisation 2004, London", url: `${M}4631839733/p/490441/attfield-2004-task-embedded-visualisation-the-design-for-an-interactive-ir-results-display-for-journalists/` },
-      { authors: "Spence, R., Witkowski, M., Fawcett, C., Craft, B.", year: "2004", title: "Image Presentation in Space and Time: Errors, Preferences and Eye-gaze Activity", venue: "Advanced Visual Interfaces (AVI 2004), Gallipoli", url: `${M}4631839373/p/490441/spence-2004-image-presentation-in-space-and-time--errors--preferences-and-eye-gaze-activity/` },
+      { authors: "Craft, B.", year: "2009", title: "Sketching Interviews: A Method to Elicit Internal Representations for the Design of Learning Support Systems", venue: "ALT-C 2009, Manchester" },
+      { authors: "Craft, B., Cairns, P.", year: "2009", title: "Sketching Sketching: Outlines of a Collaborative Design Method", venue: "British HCI 2009, Cambridge", url: "https://doi.org/10.14236/ewic/hci2009.8" },
+      { authors: "Craft, B., Cairns, P.", year: "2008", title: "Directions for Methodological Research in Information Visualization", venue: "12th International Conference on Information Visualisation, London", url: "https://doi.org/10.1109/iv.2008.88" },
+      { authors: "Faisal, S., Craft, B., Cairns, P., Blandford, A.", year: "2008", title: "Internalization, Qualitative Methods, and Evaluation", venue: "BELIV ’08, CHI 2008 Workshop, Florence", url: "https://doi.org/10.1145/1377966.1377973" },
+      { authors: "Craft, B., Cairns, P.", year: "2006", title: "Using Sketching to Aid the Collaborative Design of Information Visualisation Software: A Case Study", venue: "HWID ’06: Human Work Interaction Design, Madeira", url: "https://doi.org/10.1007/978-0-387-36792-7_6" },
+      { authors: "Craft, B., Cairns, P.", year: "2005", title: "Beyond Guidelines: What Can We Learn from the Visual Information-Seeking Mantra?", venue: "Information Visualisation 2005, London", url: "https://doi.org/10.1109/iv.2005.28" },
+      { authors: "Attfield, S., Blandford, A., Craft, B.", year: "2004", title: "Task Embedded Visualisation: The Design for an Interactive IR Results Display for Journalists", venue: "Information Visualisation 2004, London", url: "https://doi.org/10.1109/iv.2004.1320211" },
+      { authors: "Spence, R., Witkowski, M., Fawcett, C., Craft, B.", year: "2004", title: "Image Presentation in Space and Time: Errors, Preferences and Eye-gaze Activity", venue: "Advanced Visual Interfaces (AVI 2004), Gallipoli", url: "https://doi.org/10.1145/989863.989884" },
     ],
   },
   {
     heading: "Journal articles",
     items: [
       { authors: "Jensen, W., Craft, B., Löchtefeld, M., Bjørn, P.", year: "2022", title: "Learning through interactive artifacts: Personal fabrication using electrochromic displays to remember Atari women programmers", venue: "Entertainment Computing", url: "https://www.sciencedirect.com/science/article/pii/S1875952121000616" },
-      { authors: "Avramides, K., Craft, B., Luckin, R.", year: "2013", title: "Understanding teenage personal contexts to support technology enhanced enquiry into personal energy consumption", venue: "Computers & Education, 69, 377–386" },
+      { authors: "Avramides, K., Craft, B., Luckin, R.", year: "2013", title: "Understanding teenage personal contexts to support technology enhanced enquiry into personal energy consumption", venue: "Computers & Education, 69, 377–386", url: "https://doi.org/10.1016/j.compedu.2013.07.019" },
       { authors: "Mor, Y., Craft, B., Hernández-Leo, D. (eds.)", year: "2013", title: "Editorial: The Art & Science of Learning Design", venue: "Research in Learning Technology, 21", url: `${RLT}v21i0.22513` },
       { authors: "Masterman, E., Craft, B.", year: "2013", title: "Designing and evaluating representations to model pedagogy", venue: "Research in Learning Technology, 21", url: `${RLT}v21i0.20205` },
       { authors: "Persico, D., Pozzi, F., Anastopoulou, S., Conole, G., Craft, B., Dimitriadis, Y., Hernández-Leo, D., Kali, Y., Mor, Y., Pérez-Sanagustín, M., Walmsley, H.", year: "2013", title: "Learning Design Rashomon I: Supporting the design of one lesson through different approaches", venue: "Research in Learning Technology, 21", url: `${RLT}v21i0.20224` },
       { authors: "Prieto, L., Dimitriadis, Y., Craft, B., Derntl, M., Émin, V., Katsamani, M., Laurillard, D., Masterman, E., Retalis, Y., Villasclaras, E.", year: "2013", title: "Learning Design Rashomon II: Exploring one lesson through multiple tools", venue: "Research in Learning Technology, 21", url: `${RLT}v21i0.20057` },
       { authors: "Mor, Y., Craft, B.", year: "2012", title: "Learning Design: Reflections on a snapshot of the current landscape", venue: "Research in Learning Technology, 20", url: `${RLT}v20i0.19196` },
-      { authors: "Roussos, G., Sin, G., Craft, B.", year: "2012", title: "The batphone", venue: "Mobile Computing and Communications Review, 16(1), 28–29" },
-      { authors: "Laurillard, D., Charlton, P., Craft, B., Dimakopoulos, D., Ljubojevic, D., Magoulas, G., Masterman, E., Pujadas, R., Whitley, E. A., Whittlestone, K.", year: "2011", title: "A constructionist learning environment for teachers to model learning designs", venue: "Journal of Computer Assisted Learning, 29, 15–30", url: `${M}4631838383/p/490441/laurillard-2011-a-constructionist-learning-environment-for-teachers-to-model-learning-designs/` },
+      { authors: "Roussos, G., Sin, G., Craft, B.", year: "2012", title: "The batphone", venue: "Mobile Computing and Communications Review, 16(1), 28–29", url: "https://doi.org/10.1145/2331675.2331683" },
+      { authors: "Laurillard, D., Charlton, P., Craft, B., Dimakopoulos, D., Ljubojevic, D., Magoulas, G., Masterman, E., Pujadas, R., Whitley, E. A., Whittlestone, K.", year: "2011", title: "A constructionist learning environment for teachers to model learning designs", venue: "Journal of Computer Assisted Learning, 29, 15–30", url: "https://doi.org/10.1111/j.1365-2729.2011.00458.x" },
     ],
   },
   {
@@ -119,10 +118,9 @@ export const publicationGroups: { heading: string; items: Publication[] }[] = [
       { authors: "Craft, B., Mor, Y. (eds.)", year: "2015", title: "The Art and Science of Learning Design", venue: "Sense Publishers" },
       { authors: "Craft, B.", year: "2013", title: "Arduino Projects for Dummies", venue: "John Wiley & Sons" },
       { authors: "Cook, M., Evans, J., Craft, B.", year: "2013", title: "Raspberry Pi Projects for Dummies", venue: "John Wiley & Sons" },
-      { authors: "Craft, B.", year: "2013", title: "Sketch-ins: A method for participatory design in TEL", venue: "In R. Luckin, P. Goodyear, B. Grabowski & N. Winters (Eds.), Handbook of Design in Educational Technology, Routledge", url: `${M}4631910543/p/490441/craft-2012-sketch-ins-a-method-for-participatory-design-in-technology-enhanced-learning/` },
+      { authors: "Craft, B.", year: "2013", title: "Sketch-ins: A method for participatory design in TEL", venue: "In R. Luckin, P. Goodyear, B. Grabowski & N. Winters (Eds.), Handbook of Design in Educational Technology, Routledge", url: "https://doi.org/10.4324/9780203075227.ch8" },
       { authors: "Walker, K., Craft, B.", year: "2013", title: "Data, representation and aesthetics", venue: "In C. Zhou (Ed.), Information in Style, ADPP" },
     ],
   },
 ];
 
-export const mendeleyProfile = "http://www.mendeley.com/profiles/brock-craft/";
