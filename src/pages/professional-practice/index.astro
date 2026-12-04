@@ -1,0 +1,15 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ItemBrowser from "../../components/site/ItemBrowser";
+import { getSiteItems } from "../../lib/siteItems";
+
+const items = (await getSiteItems()).filter((i) => i.shelf === "teaching");
+---
+
+<SiteLayout title="Professional practice | Brock Craft" active="projects">
+  <div class="wrap page-head">
+    <h1>Professional practice</h1>
+    <p>Teaching, curriculum and accreditation work, and tools I build for teaching.</p>
+  </div>
+  <ItemBrowser client:load mode="grid" items={items} />
+</SiteLayout>

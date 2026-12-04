@@ -1,5 +1,6 @@
 -- 005_site_items.sql
--- Content for the home page shelves (Projects, Students' work) and their See all pages.
+-- Content for the home page shelves (Professional practice, Creative practice), their See all
+-- pages, and the Students’ work page.
 -- Run once in the Supabase SQL editor, then run supabase/seed/site_items.sql to load the items.
 -- Safe to re-run.
 --
@@ -15,7 +16,7 @@ begin;
 
 create table if not exists public.site_items (
   slug          text primary key check (slug ~ '^[a-z0-9-]{1,60}$'),
-  shelf         text not null check (shelf in ('projects', 'students')),
+  shelf         text not null check (shelf in ('teaching', 'projects', 'students')),
   title         text not null check (char_length(title) between 1 and 120),
   year          text not null default '' check (char_length(year) <= 40),
   sort          numeric not null default 0,

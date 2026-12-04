@@ -1,10 +1,10 @@
-// Projects and Students' work items for the home page and its See all pages.
+// Items for the home page shelves (Professional practice, Creative practice) and the Students’ work page.
 // Read once at build time: from Supabase (public.site_items_public) when it answers,
 // otherwise from the snapshot in src/data/site-items.json.
 import snapshot from "../data/site-items.json";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabaseConfig";
 
-export type Shelf = "projects" | "students";
+export type Shelf = "teaching" | "projects" | "students";
 
 export interface SiteItem {
   slug: string;
@@ -23,7 +23,8 @@ export interface SiteItem {
 }
 
 export const SHELVES: Record<Shelf, { title: string; seeAll: string }> = {
-  projects: { title: "Projects", seeAll: "/projects/" },
+  teaching: { title: "Professional practice", seeAll: "/professional-practice/" },
+  projects: { title: "Creative practice", seeAll: "/projects/" },
   students: { title: "Students’ work", seeAll: "/studentwork/" },
 };
 

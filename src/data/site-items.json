@@ -41,7 +41,7 @@
   },
   {
    "slug": "lifelong-learning-challenge",
-   "shelf": "projects",
+   "shelf": "teaching",
    "title": "Lifelong Learning Challenge",
    "year": "2025",
    "sort": 2025,
@@ -808,7 +808,7 @@
   },
   {
    "slug": "hcde530-redesign",
-   "shelf": "students",
+   "shelf": "teaching",
    "title": "HCDE 530 course redesign",
    "year": "2026",
    "sort": 2026.4,
@@ -836,7 +836,7 @@
   },
   {
    "slug": "abet-dashboard",
-   "shelf": "students",
+   "shelf": "teaching",
    "title": "ABET curriculum dashboard",
    "year": "2026",
    "sort": 2026.3,
@@ -865,7 +865,7 @@
   },
   {
    "slug": "claude-skills",
-   "shelf": "students",
+   "shelf": "teaching",
    "title": "Claude skills for teaching",
    "year": "2026",
    "sort": 2026.2,
