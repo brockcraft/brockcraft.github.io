@@ -34,7 +34,7 @@
    "images": [
     {
      "src": "/projects/the-inner-ear-project-1.jpg",
-     "alt": "The Inner Ear Project, photo 1 of 1"
+     "alt": "White 3D-printed sculpture of a vibration waveform, flared at both ends, on a black background"
     }
    ],
    "tile": null
@@ -69,11 +69,11 @@
    "images": [
     {
      "src": "/assets/LLC_GAME_OVERVIEW.jpg",
-     "alt": "Lifelong Learning Challenge game overview card"
+     "alt": "Grid of Lifelong Learning Challenge game cards showing engineering contexts and challenges"
     },
     {
      "src": "/assets/LLC_GAME_TITLECARD.png",
-     "alt": "Lifelong Learning Challenge title card"
+     "alt": "Lifelong Learning Challenge game card back with the title in bold block letters"
     }
    ],
    "tile": null
@@ -108,51 +108,51 @@
    "images": [
     {
      "src": "/projects/apfd-1.jpg",
-     "alt": "Arduino Projects for Dummies, photo 1 of 12"
+     "alt": "Cover of Arduino Projects for Dummies by Brock Craft, showing an Arduino with an LED matrix"
     },
     {
      "src": "/projects/apfd-2.jpg",
-     "alt": "Arduino Projects for Dummies, photo 2 of 12"
+     "alt": "Arduino on a breadboard driving a red 8 by 8 LED matrix showing a heart"
     },
     {
      "src": "/projects/apfd-3.jpg",
-     "alt": "Arduino Projects for Dummies, photo 3 of 12"
+     "alt": "Italian edition, Creare progetti con Arduino for Dummies, on its padded mailing envelope"
     },
     {
      "src": "/projects/apfd-4.jpg",
-     "alt": "Arduino Projects for Dummies, photo 4 of 12"
+     "alt": "Arduino on a breadboard driving a red 8 by 8 LED matrix showing a scrolling pattern"
     },
     {
      "src": "/projects/apfd-5.jpg",
-     "alt": "Arduino Projects for Dummies, photo 5 of 12"
+     "alt": "Arduino Uno kit with breadboard, jumper wires, power adapter and a white night-light toy"
     },
     {
      "src": "/projects/apfd-6.jpg",
-     "alt": "Arduino Projects for Dummies, photo 6 of 12"
+     "alt": "Wiring diagram of an Arduino with an LCD screen, buzzer and sensors on a breadboard"
     },
     {
      "src": "/projects/apfd-7.jpg",
-     "alt": "Arduino Projects for Dummies, photo 7 of 12"
+     "alt": "Hand holding a white keypad enclosure with a green four-digit LED display"
     },
     {
      "src": "/projects/apfd-8.jpg",
-     "alt": "Arduino Projects for Dummies, photo 8 of 12"
+     "alt": "Line drawing of a door with an externally mounted keypad, electronic door strike and power supply"
     },
     {
      "src": "/projects/apfd-9.jpg",
-     "alt": "Arduino Projects for Dummies, photo 9 of 12"
+     "alt": "Wiring diagram of an Arduino connected to two chips and many wires on a breadboard"
     },
     {
      "src": "/projects/apfd-10.jpg",
-     "alt": "Arduino Projects for Dummies, photo 10 of 12"
+     "alt": "Open project box holding an Arduino beside a small water pump and tubing"
     },
     {
      "src": "/projects/apfd-11.jpg",
-     "alt": "Arduino Projects for Dummies, photo 11 of 12"
+     "alt": "Indoor plant shelf with orchids and an automatic watering system"
     },
     {
      "src": "/projects/apfd-12.jpg",
-     "alt": "Arduino Projects for Dummies, photo 12 of 12"
+     "alt": "Soldering a cable to a small sensor held in a clamp"
     }
    ],
    "tile": null
@@ -287,43 +287,43 @@
    "images": [
     {
      "src": "/projects/tinkerlondon-1.jpg",
-     "alt": "TinkerLondon, photo 1 of 10"
+     "alt": "Floor tiles lit from inside in blue, green and orange in a dark room"
     },
     {
      "src": "/projects/tinkerlondon-2.jpg",
-     "alt": "TinkerLondon, photo 2 of 10"
+     "alt": "Purple and white light tubes hanging in a darkened window installation"
     },
     {
      "src": "/projects/tinkerlondon-3.jpg",
-     "alt": "TinkerLondon, photo 3 of 10"
+     "alt": "Red handheld case opened to show a mobile phone and circuit boards inside"
     },
     {
      "src": "/projects/tinkerlondon-4.jpg",
-     "alt": "TinkerLondon, photo 4 of 10"
+     "alt": "Clear enclosure with arcade buttons and electronics glowing blue"
     },
     {
      "src": "/projects/tinkerlondon-5.jpg",
-     "alt": "TinkerLondon, photo 5 of 10"
+     "alt": "Sony Ericsson web page streaming the Spacehoppers installation with a Twitter feed"
     },
     {
      "src": "/projects/tinkerlondon-6.jpg",
-     "alt": "TinkerLondon, photo 6 of 10"
+     "alt": "Tea kettle and cup beside a framed analog meter"
     },
     {
      "src": "/projects/tinkerlondon-7.jpg",
-     "alt": "TinkerLondon, photo 7 of 10"
+     "alt": "Laser-cut perforated white panel with a maze-like pattern"
     },
     {
      "src": "/projects/tinkerlondon-8.jpg",
-     "alt": "TinkerLondon, photo 8 of 10"
+     "alt": "Hand placing an Indigo card on a glowing white tabletop"
     },
     {
      "src": "/projects/tinkerlondon-9.jpg",
-     "alt": "TinkerLondon, photo 9 of 10"
+     "alt": "Large red dome push button on a white base"
     },
     {
      "src": "/projects/tinkerlondon-10.jpg",
-     "alt": "TinkerLondon, photo 10 of 10"
+     "alt": "Sony Ericsson make.believe set with rows of colored space hoppers and a technician in a white suit"
     }
    ],
    "tile": null
@@ -354,15 +354,15 @@
    "images": [
     {
      "src": "/projects/ihockney-1.jpg",
-     "alt": "iHockney, photo 1 of 3"
+     "alt": "iPhones in a black frame displaying David Hockney’s digital flower and sunset paintings"
     },
     {
      "src": "/projects/ihockney-2.jpg",
-     "alt": "iHockney, photo 2 of 3"
+     "alt": "Wooden easel holding a frame of iPhones showing David Hockney drawings, by a window"
     },
     {
      "src": "/projects/ihockney-3.jpg",
-     "alt": "iHockney, photo 3 of 3"
+     "alt": "Three men talking beside the easel display of David Hockney iPhone drawings"
     }
    ],
    "tile": null
@@ -396,47 +396,47 @@
    "images": [
     {
      "src": "/projects/spacehoppers-1.jpg",
-     "alt": "Spacehoppers, photo 1 of 11"
+     "alt": "Brock Craft in a white lab coat being interviewed in front of the Spacehoppers installation"
     },
     {
      "src": "/projects/spacehoppers-2.jpg",
-     "alt": "Spacehoppers, photo 2 of 11"
+     "alt": "Red warning beacon glowing in front of colored space hoppers and the Sony Ericsson logo"
     },
     {
      "src": "/projects/spacehoppers-3.jpg",
-     "alt": "Spacehoppers, photo 3 of 11"
+     "alt": "Video cameras on tripods in the corner of the Spacehoppers studio"
     },
     {
      "src": "/projects/spacehoppers-4.jpg",
-     "alt": "Spacehoppers, photo 4 of 11"
+     "alt": "Empty Spacehoppers studio with rows of inflation stands and the Sony Ericsson logo"
     },
     {
      "src": "/projects/spacehoppers-5.jpg",
-     "alt": "Spacehoppers, photo 5 of 11"
+     "alt": "Rows of inflation stands on a white studio floor before the space hoppers were added"
     },
     {
      "src": "/projects/spacehoppers-6.jpg",
-     "alt": "Spacehoppers, photo 6 of 11"
+     "alt": "Wide view of the inflation stand grid with a sign on an easel"
     },
     {
      "src": "/projects/spacehoppers-7.jpg",
-     "alt": "Spacehoppers, photo 7 of 11"
+     "alt": "Open enclosure with a green circuit board that controlled an air pump"
     },
     {
      "src": "/projects/spacehoppers-8.jpg",
-     "alt": "Spacehoppers, photo 8 of 11"
+     "alt": "Bus stop poster advertising the Spacehoppers event, with a red London bus"
     },
     {
      "src": "/projects/spacehoppers-9.jpg",
-     "alt": "Spacehoppers, photo 9 of 11"
+     "alt": "Console log text reading INFLATING hopper, projected on a wall"
     },
     {
      "src": "/projects/spacehoppers-10.jpg",
-     "alt": "Spacehoppers, photo 10 of 11"
+     "alt": "Four men in white coveralls standing on the studio floor marked Camera Safe"
     },
     {
      "src": "/projects/spacehoppers-11.jpg",
-     "alt": "Spacehoppers, photo 11 of 11"
+     "alt": "Lighting rig and spotlight on the studio ceiling"
     }
    ],
    "tile": null
@@ -472,27 +472,27 @@
    "images": [
     {
      "src": "/projects/ldse-1.jpg",
-     "alt": "Learning Design Support Environment, photo 1 of 6"
+     "alt": "Paper sketches of a learning design tool interface with pens on a table"
     },
     {
      "src": "/projects/ldse-2.jpg",
-     "alt": "Learning Design Support Environment, photo 2 of 6"
+     "alt": "Teachers at computers in a workshop on learning design and pedagogy planner tools"
     },
     {
      "src": "/projects/ldse-3.jpg",
-     "alt": "Learning Design Support Environment, photo 3 of 6"
+     "alt": "Screen of the Learning Designer showing learning elements: web pages, sound clips and video clips"
     },
     {
      "src": "/projects/ldse-4.jpg",
-     "alt": "Learning Design Support Environment, photo 4 of 6"
+     "alt": "Learning Designer software screen with session properties and learning outcomes"
     },
     {
      "src": "/projects/ldse-5.jpg",
-     "alt": "Learning Design Support Environment, photo 5 of 6"
+     "alt": "Learning Designer timeline view of a role-playing session with teaching activities"
     },
     {
      "src": "/projects/ldse-6.jpg",
-     "alt": "Learning Design Support Environment, photo 6 of 6"
+     "alt": "Course module planner with sliders for learner time and a bar chart of samples"
     }
    ],
    "tile": null
@@ -529,51 +529,51 @@
    "images": [
     {
      "src": "/projects/spot-on-1.jpg",
-     "alt": "Spot ON, photo 1 of 12"
+     "alt": "Teacher and students around a computer and a clear acrylic dome"
     },
     {
      "src": "/projects/spot-on-2.jpg",
-     "alt": "Spot ON, photo 2 of 12"
+     "alt": "3D globe visualization with points and curves showing angles between locations"
     },
     {
      "src": "/projects/spot-on-3.jpg",
-     "alt": "Spot ON, photo 3 of 12"
+     "alt": "Processing sketch showing a triangle and the text Your angle is 27"
     },
     {
      "src": "/projects/spot-on-4.jpg",
-     "alt": "Spot ON, photo 4 of 12"
+     "alt": "Two students working at a computer showing a globe, with laptops on a desk"
     },
     {
      "src": "/projects/spot-on-5.jpg",
-     "alt": "Spot ON, photo 5 of 12"
+     "alt": "Fingers holding a small circuit with an infrared LED, with blue plastic parts nearby"
     },
     {
      "src": "/projects/spot-on-6.jpg",
-     "alt": "Spot ON, photo 6 of 12"
+     "alt": "White tube with an LED at one end and wires on a workbench"
     },
     {
      "src": "/projects/spot-on-7.jpg",
-     "alt": "Spot ON, photo 7 of 12"
+     "alt": "Clear plastic tube containing a small circuit and wires"
     },
     {
      "src": "/projects/spot-on-8.jpg",
-     "alt": "Spot ON, photo 8 of 12"
+     "alt": "Green translucent case opened to show batteries and an infrared LED"
     },
     {
      "src": "/projects/spot-on-9.jpg",
-     "alt": "Spot ON, photo 9 of 12"
+     "alt": "Battery holder wired to three infrared LEDs on a coiled cable"
     },
     {
      "src": "/projects/spot-on-10.jpg",
-     "alt": "Spot ON, photo 10 of 12"
+     "alt": "Pliers next to a white tube wired to three LEDs"
     },
     {
      "src": "/projects/spot-on-11.jpg",
-     "alt": "Spot ON, photo 11 of 12"
+     "alt": "Two clusters of infrared LEDs on coiled cables beside a white tube"
     },
     {
      "src": "/projects/spot-on-12.jpg",
-     "alt": "Spot ON, photo 12 of 12"
+     "alt": "Blue plastic shells, button batteries and a small LED circuit on a white table"
     }
    ],
    "tile": null
@@ -604,35 +604,35 @@
    "images": [
     {
      "src": "/projects/ycn-1.jpg",
-     "alt": "Young Creatives Network, photo 1 of 8"
+     "alt": "Looking up into a ceiling of white balloons lit blue from inside, with hanging ribbons"
     },
     {
      "src": "/projects/ycn-2.jpg",
-     "alt": "Young Creatives Network, photo 2 of 8"
+     "alt": "Crowd under a canopy of glowing blue and white balloons in a brick vault"
     },
     {
      "src": "/projects/ycn-3.jpg",
-     "alt": "Young Creatives Network, photo 3 of 8"
+     "alt": "Visitors beneath balloons lit blue inside a brick arch"
     },
     {
      "src": "/projects/ycn-4.jpg",
-     "alt": "Young Creatives Network, photo 4 of 8"
+     "alt": "Hand holding a card above a box frame that glows blue"
     },
     {
      "src": "/projects/ycn-5.jpg",
-     "alt": "Young Creatives Network, photo 5 of 8"
+     "alt": "Card held over an Arduino board on a workbench, lit blue"
     },
     {
      "src": "/projects/ycn-6.jpg",
-     "alt": "Young Creatives Network, photo 6 of 8"
+     "alt": "White plinth with a dial on top and a blue YCN Live card"
     },
     {
      "src": "/projects/ycn-7.jpg",
-     "alt": "Young Creatives Network, photo 7 of 8"
+     "alt": "Brick warehouse being set up with scaffolding, screens and equipment cases"
     },
     {
      "src": "/projects/ycn-8.jpg",
-     "alt": "Young Creatives Network, photo 8 of 8"
+     "alt": "LED wired into a black balloon, glowing blue, beside a spare LED"
     }
    ],
    "tile": null
@@ -659,31 +659,31 @@
    "images": [
     {
      "src": "/projects/generativeart-1.jpg",
-     "alt": "Generative Art, photo 1 of 7"
+     "alt": "Black generative drawing of a branching tree structure"
     },
     {
      "src": "/projects/generativeart-2.jpg",
-     "alt": "Generative Art, photo 2 of 7"
+     "alt": "Wide generative drawing of branching, cloud-like forms in black ink"
     },
     {
      "src": "/projects/generativeart-3.jpg",
-     "alt": "Generative Art, photo 3 of 7"
+     "alt": "Long, thin generative drawing of branching forms"
     },
     {
      "src": "/projects/generativeart-4.jpg",
-     "alt": "Generative Art, photo 4 of 7"
+     "alt": "Brown generative drawing of looping, curling spirals"
     },
     {
      "src": "/projects/generativeart-5.jpg",
-     "alt": "Generative Art, photo 5 of 7"
+     "alt": "Dense cluster of brown looping spirals"
     },
     {
      "src": "/projects/generativeart-6.jpg",
-     "alt": "Generative Art, photo 6 of 7"
+     "alt": "Black generative drawing of dotted and spiky curving lines"
     },
     {
      "src": "/projects/generativeart-7.jpg",
-     "alt": "Generative Art, photo 7 of 7"
+     "alt": "Black generative drawing of a heart-shaped branching tree"
     }
    ],
    "tile": null
@@ -692,8 +692,8 @@
    "slug": "brockenspiel",
    "shelf": "projects",
    "title": "Brockenspiel",
-   "year": "",
-   "sort": 2000,
+   "year": "2009",
+   "sort": 2009.3,
    "role": "Designer and maker",
    "collaborators": [],
    "tags": [
@@ -709,43 +709,43 @@
    "images": [
     {
      "src": "/projects/brockenspiel-1.jpg",
-     "alt": "Brockenspiel, photo 1 of 10"
+     "alt": "Close-up of a solenoid mounted under a chrome chime tube"
     },
     {
      "src": "/projects/brockenspiel-2.jpg",
-     "alt": "Brockenspiel, photo 2 of 10"
+     "alt": "Arduino and breadboard wired with colored jumper cables"
     },
     {
      "src": "/projects/brockenspiel-3.jpg",
-     "alt": "Brockenspiel, photo 3 of 10"
+     "alt": "Workbench with the Brockenspiel chime frame, laptop and test electronics"
     },
     {
      "src": "/projects/brockenspiel-4.jpg",
-     "alt": "Brockenspiel, photo 4 of 10"
+     "alt": "Solenoid on a wooden rail next to a chime"
     },
     {
      "src": "/projects/brockenspiel-5.jpg",
-     "alt": "Brockenspiel, photo 5 of 10"
+     "alt": "Arduino, breadboard and multimeter on a red mat during testing"
     },
     {
      "src": "/projects/brockenspiel-6.jpg",
-     "alt": "Brockenspiel, photo 6 of 10"
+     "alt": "Arduino and breadboard with driver chips and wiring"
     },
     {
      "src": "/projects/brockenspiel-7.jpg",
-     "alt": "Brockenspiel, photo 7 of 10"
+     "alt": "Row of solenoids on a wooden rail with red wires"
     },
     {
      "src": "/projects/brockenspiel-8.jpg",
-     "alt": "Brockenspiel, photo 8 of 10"
+     "alt": "Close-up of two solenoids mounted on wood"
     },
     {
      "src": "/projects/brockenspiel-9.jpg",
-     "alt": "Brockenspiel, photo 9 of 10"
+     "alt": "Back of the Brockenspiel showing chrome chime tubes and the control circuit"
     },
     {
      "src": "/projects/brockenspiel-10.jpg",
-     "alt": "Brockenspiel, photo 10 of 10"
+     "alt": "Brock Craft smiling on BBC News beside the Brockenspiel chimes"
     }
    ],
    "tile": null
@@ -808,7 +808,7 @@
   },
   {
    "slug": "hcde530-redesign",
-   "shelf": "teaching",
+   "shelf": "projects",
    "title": "HCDE 530 course redesign",
    "year": "2026",
    "sort": 2026.4,
@@ -830,37 +830,8 @@
    "images": [],
    "tile": {
     "color": "#3b2c8f",
-    "label": "Redesign",
+    "label": "Course Redesign (w/AI)",
     "sub": "HCDE 530"
-   }
-  },
-  {
-   "slug": "abet-dashboard",
-   "shelf": "teaching",
-   "title": "ABET curriculum dashboard",
-   "year": "2026",
-   "sort": 2026.3,
-   "role": "Designer and analyst",
-   "collaborators": [],
-   "tags": [
-    "data visualization",
-    "pedagogy"
-   ],
-   "summary": "How each HCDE course counts toward ABET engineering credit.",
-   "description": [
-    "Example item. An interactive dashboard of each HCDE course’s estimated engineering design and engineering science credit, with confidence ratings."
-   ],
-   "links": [
-    {
-     "label": "Open the dashboard",
-     "url": "/viz/ABET_Dashboard/criterion5b_dashboard.html"
-    }
-   ],
-   "images": [],
-   "tile": {
-    "color": "#0b5d4b",
-    "label": "ABET",
-    "sub": "Criterion 5b"
    }
   },
   {
