@@ -835,35 +835,6 @@
    }
   },
   {
-   "slug": "abet-dashboard",
-   "shelf": "projects",
-   "title": "ABET curriculum dashboard",
-   "year": "2026",
-   "sort": 2026.3,
-   "role": "Designer and analyst",
-   "collaborators": [],
-   "tags": [
-    "data visualization",
-    "pedagogy"
-   ],
-   "summary": "How each HCDE course counts toward ABET engineering credit.",
-   "description": [
-    "Example item. An interactive dashboard of each HCDE course’s estimated engineering design and engineering science credit, with confidence ratings."
-   ],
-   "links": [
-    {
-     "label": "Open the dashboard",
-     "url": "/viz/ABET_Dashboard/criterion5b_dashboard.html"
-    }
-   ],
-   "images": [],
-   "tile": {
-    "color": "#0b5d4b",
-    "label": "ABET",
-    "sub": "Criterion 5b"
-   }
-  },
-  {
    "slug": "claude-skills",
    "shelf": "teaching",
    "title": "Claude skills for teaching",
