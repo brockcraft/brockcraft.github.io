@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = "Brock Craft, Associate Teaching Professor in Human Centered Design & Engineering at the University of Washington.",
+  description = "Brock Craft, Teaching Professor in Human Centered Design & Engineering at the University of Washington.",
   active,
 } = Astro.props;
 
@@ -40,7 +40,7 @@ const nav: { key: NavKey; label: string; href: string }[] = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-top">
       <div class="wrap">
-        <a class="site-name" href="/">Brock Craft<small>Associate Teaching Professor, HCDE, University of Washington</small></a>
+        <a class="site-name" href="/">Brock Craft<small>Teaching Professor, HCDE, University of Washington</small></a>
         <nav class="site-nav" aria-label="Main">
           <ul>
             {nav.map((n) => (
