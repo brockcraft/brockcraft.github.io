@@ -1,6 +1,11 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { clients, courses, mendeleyProfile, publications } from "../data/teaching";
+import { clients, courses, mendeleyProfile, publicationGroups } from "../data/teaching";
+
+const order = ["Journal articles", "Conference papers", "Books and chapters"];
+const groups = order.map((h) => publicationGroups.find((g) => g.heading === h)!);
+// Bold my own name in author lists.
+const authorParts = (a: string) => a.split(/(Craft, B\.)/);
 
 const sections = [
   { id: "courses", label: "Courses" },
@@ -9,10 +14,10 @@ const sections = [
 ];
 ---
 
-<SiteLayout title="Teaching & Scholarship | Brock Craft" active="teaching" description="Courses taught, selected publications and consultancy clients of Brock Craft.">
+<SiteLayout title="Teaching & Scholarship | Brock Craft" active="teaching" description="Courses taught, publications and consultancy clients of Brock Craft.">
   <div class="wrap page-head">
     <h1>Teaching &amp; Scholarship</h1>
-    <p>Courses I have taught, selected publications and consultancy.</p>
+    <p>Courses I have taught, publications and consultancy.</p>
     <nav class="ts-jump" aria-label="On this page">
       {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
     </nav>
@@ -32,19 +37,27 @@ const sections = [
     </section>
 
     <section id="publications" aria-labelledby="h-pubs">
-      <h2 id="h-pubs">Selected publications</h2>
-      <ol class="ts-pubs">
-        {publications.map((p) => (
-          <li>
-            <span class="ts-year">{p.year}</span>
-            <div>
-              <a class="ts-title" href={p.url}>{p.title}</a>
-              <span class="ts-sub">{p.authors}{p.venue && <>. <i>{p.venue}</i></>}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p><a class="ts-more" href={mendeleyProfile}>Full publication list on Mendeley &rarr;</a></p>
+      <h2 id="h-pubs">Publications</h2>
+      {groups.map((g) => (
+        <>
+          <h3 class="ts-group">{g.heading}</h3>
+          <ol class="ts-pubs">
+            {g.items.map((p) => (
+              <li>
+                <span class="ts-year">{p.year}</span>
+                <div>
+                  {p.url ? <a class="ts-title" href={p.url}>{p.title}</a> : <span class="ts-title">{p.title}</span>}
+                  <span class="ts-sub">
+                    {authorParts(p.authors).map((part) => (part === "Craft, B." ? <b>{part}</b> : part))}
+                    {" "}<i>{p.venue}</i>
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </>
+      ))}
+      <p><a class="ts-more" href={mendeleyProfile}>More on Mendeley &rarr;</a></p>
     </section>
 
     <section id="consultancy" aria-labelledby="h-cons">
@@ -74,6 +87,8 @@ const sections = [
   .ts-pubs li:last-child { border-bottom: 0; }
   .ts-year { color: var(--muted); font-variant-numeric: tabular-nums; }
   .ts-title { font-weight: 600; text-decoration: none; }
+  .ts-group { margin-top: 18px !important; color: var(--muted); font-size: 15px !important; text-transform: uppercase; letter-spacing: 0.06em; }
+  .ts-sub b { font-weight: 600; color: var(--ink); }
   .ts-title:hover { text-decoration: underline; }
   .ts-sub { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
   .ts-more { font-weight: 600; }
