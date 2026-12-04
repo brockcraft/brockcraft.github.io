@@ -118,7 +118,7 @@ export const publicationGroups: { heading: string; items: Publication[] }[] = [
     items: [
       { authors: "Craft, B., Mor, Y. (eds.)", year: "2015", title: "The Art and Science of Learning Design", venue: "Sense Publishers" },
       { authors: "Craft, B.", year: "2013", title: "Arduino Projects for Dummies", venue: "John Wiley & Sons" },
-      { authors: "Craft, B.", year: "2013", title: "Raspberry Pi Projects for Dummies", venue: "John Wiley & Sons" },
+      { authors: "Cook, M., Evans, J., Craft, B.", year: "2013", title: "Raspberry Pi Projects for Dummies", venue: "John Wiley & Sons" },
       { authors: "Craft, B.", year: "2013", title: "Sketch-ins: A method for participatory design in TEL", venue: "In R. Luckin, P. Goodyear, B. Grabowski & N. Winters (Eds.), Handbook of Design in Educational Technology, Routledge", url: `${M}4631910543/p/490441/craft-2012-sketch-ins-a-method-for-participatory-design-in-technology-enhanced-learning/` },
       { authors: "Walker, K., Craft, B.", year: "2013", title: "Data, representation and aesthetics", venue: "In C. Zhou (Ed.), Information in Style, ADPP" },
     ],
