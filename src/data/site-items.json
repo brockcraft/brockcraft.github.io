@@ -1,0 +1,890 @@
+{
+ "items": [
+  {
+   "slug": "the-inner-ear-project",
+   "shelf": "projects",
+   "title": "The Inner Ear Project",
+   "year": "2023",
+   "sort": 2023,
+   "role": "Electronics, internal structure and deployment",
+   "collaborators": [
+    {
+     "name": "Audrey Desjardins (Studio Tilt)"
+    },
+    {
+     "name": "Timea Tihanyi (Slip Rabbit Studio)"
+    }
+   ],
+   "tags": [
+    "physical computing",
+    "art",
+    "research"
+   ],
+   "summary": "A design research collaboration with Studio Tilt and Slip Rabbit Studio at UW.",
+   "description": [
+    "The Inner Ear is a collaboration between design researcher Audrey Desjardins at Studio Tilt (a design research studio), artist Timea Tihanyi at Slip Rabbit Studio (a technoceramics research studio) and many collaborators at the University of Washington, including me.",
+    "I assisted with some of the electronics implementation, internal structure, and deployment."
+   ],
+   "links": [
+    {
+     "label": "Project website",
+     "url": "https://www.studiotilt.design/inner-ear/visit"
+    }
+   ],
+   "images": [
+    {
+     "src": "/projects/the-inner-ear-project-1.jpg",
+     "alt": "The Inner Ear Project, photo 1 of 1"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "lifelong-learning-challenge",
+   "shelf": "projects",
+   "title": "Lifelong Learning Challenge",
+   "year": "2025",
+   "sort": 2025,
+   "role": "Co-designer",
+   "collaborators": [
+    {
+     "name": "Micah Lande"
+    }
+   ],
+   "tags": [
+    "education",
+    "games"
+   ],
+   "summary": "A card game about lifelong learning, printable as a physical deck.",
+   "description": [
+    "The Lifelong Learning Challenge Game is a card deck that can be printed as physical cards. It was produced with the support of the Human Centered Engineering Consortium.",
+    "Licensed CC BY-NC-SA 4.0."
+   ],
+   "links": [
+    {
+     "label": "About the game and PDF",
+     "url": "/llc-game"
+    }
+   ],
+   "images": [
+    {
+     "src": "/assets/LLC_GAME_OVERVIEW.jpg",
+     "alt": "Lifelong Learning Challenge game overview card"
+    },
+    {
+     "src": "/assets/LLC_GAME_TITLECARD.png",
+     "alt": "Lifelong Learning Challenge title card"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "apfd",
+   "shelf": "projects",
+   "title": "Arduino Projects for Dummies",
+   "year": "2013",
+   "sort": 2013,
+   "role": "Author",
+   "collaborators": [
+    {
+     "name": "John Wiley & Sons (publisher)"
+    }
+   ],
+   "tags": [
+    "physical computing",
+    "education"
+   ],
+   "summary": "A book of a dozen Arduino projects with step-by-step instructions.",
+   "description": [
+    "In 2013, I wrote Arduino Projects for Dummies in the popular how-to series by publisher John Wiley & Sons. The book describes a dozen interactive projects based on the popular Arduino microcontroller prototyping platform. It has simple, clear explanations, step-by-step instructions and plenty of images and illustrations.",
+    "You can get a copy on the For Dummies website, at Amazon, or at your local bookstore."
+   ],
+   "links": [
+    {
+     "label": "Publisher's page",
+     "url": "http://www.dummies.com/store/product/Arduino-Projects-For-Dummies.productCd-1118551478,navId-322496.html"
+    }
+   ],
+   "images": [
+    {
+     "src": "/projects/apfd-1.jpg",
+     "alt": "Arduino Projects for Dummies, photo 1 of 12"
+    },
+    {
+     "src": "/projects/apfd-2.jpg",
+     "alt": "Arduino Projects for Dummies, photo 2 of 12"
+    },
+    {
+     "src": "/projects/apfd-3.jpg",
+     "alt": "Arduino Projects for Dummies, photo 3 of 12"
+    },
+    {
+     "src": "/projects/apfd-4.jpg",
+     "alt": "Arduino Projects for Dummies, photo 4 of 12"
+    },
+    {
+     "src": "/projects/apfd-5.jpg",
+     "alt": "Arduino Projects for Dummies, photo 5 of 12"
+    },
+    {
+     "src": "/projects/apfd-6.jpg",
+     "alt": "Arduino Projects for Dummies, photo 6 of 12"
+    },
+    {
+     "src": "/projects/apfd-7.jpg",
+     "alt": "Arduino Projects for Dummies, photo 7 of 12"
+    },
+    {
+     "src": "/projects/apfd-8.jpg",
+     "alt": "Arduino Projects for Dummies, photo 8 of 12"
+    },
+    {
+     "src": "/projects/apfd-9.jpg",
+     "alt": "Arduino Projects for Dummies, photo 9 of 12"
+    },
+    {
+     "src": "/projects/apfd-10.jpg",
+     "alt": "Arduino Projects for Dummies, photo 10 of 12"
+    },
+    {
+     "src": "/projects/apfd-11.jpg",
+     "alt": "Arduino Projects for Dummies, photo 11 of 12"
+    },
+    {
+     "src": "/projects/apfd-12.jpg",
+     "alt": "Arduino Projects for Dummies, photo 12 of 12"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "ibats",
+   "shelf": "projects",
+   "title": "iBats",
+   "year": "2011",
+   "sort": 2011.2,
+   "role": "Developer",
+   "collaborators": [
+    {
+     "name": "Adam Talcott",
+     "url": "http://atomicpowered.net/"
+    }
+   ],
+   "tags": [
+    "mobile",
+    "research"
+   ],
+   "summary": "An iPhone app for ultrasonic bat surveys, for the Institute of Zoology.",
+   "description": [
+    "An iPhone app to support data gathering on 2-hour survey transects. It connects a special ultrasonic microphone through the headphone jack, records uncompressed audio and GPS data to the phone, and sends them to the data server of the Indicator Bats Programme at the Institute of Zoology.",
+    "Tech: Xcode, TestFlight."
+   ],
+   "links": [],
+   "images": [],
+   "tile": {
+    "color": "#26364f",
+    "label": "iBats",
+    "sub": "Institute of Zoology"
+   }
+  },
+  {
+   "slug": "mammals-on-roads",
+   "shelf": "projects",
+   "title": "Mammals on Roads",
+   "year": "2011",
+   "sort": 2011.1,
+   "role": "Developer",
+   "collaborators": [
+    {
+     "name": "Adam Talcott",
+     "url": "http://atomicpowered.net/"
+    },
+    {
+     "name": "Crystal Campbell"
+    }
+   ],
+   "tags": [
+    "mobile",
+    "research"
+   ],
+   "summary": "An app that replaced a paper survey of mammals seen on UK roads.",
+   "description": [
+    "An iPhone app for gathering data on mammals found on UK roadways. It replaces a paper-and-pencil survey with a picture gallery, and records GPS and timestamps in the background.",
+    "Data is uploaded to the server of the People's Trust for Endangered Species for their long-term study of endangered mammals."
+   ],
+   "links": [
+    {
+     "label": "ptes.org",
+     "url": "https://www.ptes.org/"
+    }
+   ],
+   "images": [],
+   "tile": {
+    "color": "#6b3e1f",
+    "label": "Mammals on Roads",
+    "sub": "PTES"
+   }
+  },
+  {
+   "slug": "borisbikes",
+   "shelf": "projects",
+   "title": "Boris Bikes Visualisation",
+   "year": "2011",
+   "sort": 2011.3,
+   "role": "Designer and developer",
+   "collaborators": [],
+   "tags": [
+    "data visualization"
+   ],
+   "summary": "Two days of London bike hire journeys, animated.",
+   "description": [
+    "This visualisation was created from data scraped from London's bicycle hire scheme website over a two-day period in 2011. It shows movement of bicycles from the periphery of the city to its core as commuters move in and out of the city throughout the day.",
+    "It was created with Processing, Python, and shell scripts."
+   ],
+   "links": [
+    {
+     "label": "Watch the video",
+     "url": "https://vimeo.com/25859244"
+    }
+   ],
+   "images": [],
+   "tile": {
+    "color": "#0b5d4b",
+    "label": "Boris Bikes",
+    "sub": "London, 2011"
+   }
+  },
+  {
+   "slug": "tinkerlondon",
+   "shelf": "projects",
+   "title": "TinkerLondon",
+   "year": "2007–2010",
+   "sort": 2010,
+   "role": "Partner and co-director",
+   "collaborators": [
+    {
+     "name": "Alexandra Deschamps-Sonsino"
+    },
+    {
+     "name": "Massimo Banzi"
+    }
+   ],
+   "tags": [
+    "physical computing",
+    "studio"
+   ],
+   "summary": "A London design studio bridging digital and physical products, services and teaching.",
+   "description": [
+    "TinkerLondon was a multidisciplinary design studio based in London that operated from May 2007 to December 2010. I was a partner in the business and co-director, along with Alexandra Deschamps-Sonsino and Arduino co-founder Massimo Banzi.",
+    "We designed products and services that bridge the digital and the physical. We also taught people how to use new technologies in creative ways through a hands-on approach. We challenged existing design, innovation and research practices."
+   ],
+   "links": [
+    {
+     "label": "TinkerLondon archive",
+     "url": "http://www.tinkerlondon.com/index.html"
+    }
+   ],
+   "images": [
+    {
+     "src": "/projects/tinkerlondon-1.jpg",
+     "alt": "TinkerLondon, photo 1 of 10"
+    },
+    {
+     "src": "/projects/tinkerlondon-2.jpg",
+     "alt": "TinkerLondon, photo 2 of 10"
+    },
+    {
+     "src": "/projects/tinkerlondon-3.jpg",
+     "alt": "TinkerLondon, photo 3 of 10"
+    },
+    {
+     "src": "/projects/tinkerlondon-4.jpg",
+     "alt": "TinkerLondon, photo 4 of 10"
+    },
+    {
+     "src": "/projects/tinkerlondon-5.jpg",
+     "alt": "TinkerLondon, photo 5 of 10"
+    },
+    {
+     "src": "/projects/tinkerlondon-6.jpg",
+     "alt": "TinkerLondon, photo 6 of 10"
+    },
+    {
+     "src": "/projects/tinkerlondon-7.jpg",
+     "alt": "TinkerLondon, photo 7 of 10"
+    },
+    {
+     "src": "/projects/tinkerlondon-8.jpg",
+     "alt": "TinkerLondon, photo 8 of 10"
+    },
+    {
+     "src": "/projects/tinkerlondon-9.jpg",
+     "alt": "TinkerLondon, photo 9 of 10"
+    },
+    {
+     "src": "/projects/tinkerlondon-10.jpg",
+     "alt": "TinkerLondon, photo 10 of 10"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "ihockney",
+   "shelf": "projects",
+   "title": "iHockney",
+   "year": "2009",
+   "sort": 2009.2,
+   "role": "Design, TinkerLondon",
+   "collaborators": [
+    {
+     "name": "Evening Standard (client)"
+    }
+   ],
+   "tags": [
+    "installation",
+    "art"
+   ],
+   "summary": "A framed array of twelve iPod touches showing David Hockney's iPhone drawings.",
+   "description": [
+    "As 2009 drew to a close, TinkerLondon were approached by The Evening Standard to create a unique piece of design based on the work of David Hockney, who by 2008 was drawing on the then new Apple iPhone, using the Brushes application.",
+    "As a tribute, we designed iHockney: a framed array of twelve iPod touches, each displaying selections of Hockney's original drawings. The interplay of these small devices displaying art in a strong pattern, framed in a traditional way, reflects Hockney's own mixing of artistic tools old and new.",
+    "iHockney is a permanent fixture in the office of Evening Standard editor Geordie Greig."
+   ],
+   "links": [],
+   "images": [
+    {
+     "src": "/projects/ihockney-1.jpg",
+     "alt": "iHockney, photo 1 of 3"
+    },
+    {
+     "src": "/projects/ihockney-2.jpg",
+     "alt": "iHockney, photo 2 of 3"
+    },
+    {
+     "src": "/projects/ihockney-3.jpg",
+     "alt": "iHockney, photo 3 of 3"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "spacehoppers",
+   "shelf": "projects",
+   "title": "Spacehoppers",
+   "year": "2009",
+   "sort": 2009.1,
+   "role": "Design and production manager, TinkerLondon",
+   "collaborators": [
+    {
+     "name": "Dare Digital"
+    },
+    {
+     "name": "Sony Ericsson (client)"
+    }
+   ],
+   "tags": [
+    "physical computing",
+    "installation"
+   ],
+   "summary": "Tweets inflated a live grid of 49 spacehoppers for a phone campaign.",
+   "description": [
+    "What do you get when you connect 49 inflatable exercise balls to the internet with live streaming webcams? Spacehoppers was an installation linking Twitter with an array of inflatable spacehoppers for a Sony Ericsson mobile phone campaign.",
+    "Visitors to the campaign website could watch live video feeds as their tweets inflated a grid of spacehoppers, which was tended by technicians 24/7 over a two-week period. I managed the design and production of the project while a Partner at TinkerLondon.",
+    "Tech: Arduino, mixed hardware, Twitter API, streaming video."
+   ],
+   "links": [],
+   "images": [
+    {
+     "src": "/projects/spacehoppers-1.jpg",
+     "alt": "Spacehoppers, photo 1 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-2.jpg",
+     "alt": "Spacehoppers, photo 2 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-3.jpg",
+     "alt": "Spacehoppers, photo 3 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-4.jpg",
+     "alt": "Spacehoppers, photo 4 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-5.jpg",
+     "alt": "Spacehoppers, photo 5 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-6.jpg",
+     "alt": "Spacehoppers, photo 6 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-7.jpg",
+     "alt": "Spacehoppers, photo 7 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-8.jpg",
+     "alt": "Spacehoppers, photo 8 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-9.jpg",
+     "alt": "Spacehoppers, photo 9 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-10.jpg",
+     "alt": "Spacehoppers, photo 10 of 11"
+    },
+    {
+     "src": "/projects/spacehoppers-11.jpg",
+     "alt": "Spacehoppers, photo 11 of 11"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "ldse",
+   "shelf": "projects",
+   "title": "Learning Design Support Environment",
+   "year": "2009–2012",
+   "sort": 2012,
+   "role": "Research Fellow",
+   "collaborators": [
+    {
+     "name": "London Knowledge Lab"
+    }
+   ],
+   "tags": [
+    "education",
+    "research"
+   ],
+   "summary": "A research system that helps teachers design technology-enhanced learning.",
+   "description": [
+    "Learning Design Support Environment (LDSE) was a UK research council-funded project working on an interactive system to scaffold teachers' decision-making, from basic planning to creative Technology-Enhanced Learning (TEL) design.",
+    "As a Research Fellow on the project I conducted user requirements research, designed the information architecture and prototyped the UI for the software.",
+    "Funded by EPSRC/ESRC. Tech: Flex, NetBeans, Processing, Adobe CS4."
+   ],
+   "links": [
+    {
+     "label": "ldse.org.uk",
+     "url": "http://www.ldse.org.uk/"
+    }
+   ],
+   "images": [
+    {
+     "src": "/projects/ldse-1.jpg",
+     "alt": "Learning Design Support Environment, photo 1 of 6"
+    },
+    {
+     "src": "/projects/ldse-2.jpg",
+     "alt": "Learning Design Support Environment, photo 2 of 6"
+    },
+    {
+     "src": "/projects/ldse-3.jpg",
+     "alt": "Learning Design Support Environment, photo 3 of 6"
+    },
+    {
+     "src": "/projects/ldse-4.jpg",
+     "alt": "Learning Design Support Environment, photo 4 of 6"
+    },
+    {
+     "src": "/projects/ldse-5.jpg",
+     "alt": "Learning Design Support Environment, photo 5 of 6"
+    },
+    {
+     "src": "/projects/ldse-6.jpg",
+     "alt": "Learning Design Support Environment, photo 6 of 6"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "spot-on",
+   "shelf": "projects",
+   "title": "Spot ON",
+   "year": "2008",
+   "sort": 2008.2,
+   "role": "Researcher",
+   "collaborators": [
+    {
+     "name": "London Knowledge Lab"
+    }
+   ],
+   "tags": [
+    "physical computing",
+    "education",
+    "research"
+   ],
+   "summary": "Tangible widgets for learning 3-D and non-Euclidean geometry through movement.",
+   "description": [
+    "This research investigated how learners may understand 3-D and non-Euclidean geometries by using bespoke Tangible Widgets and Sun Microsystems SPOTs as a digital extension of their bodily movements. These interactive objects served as an interface to connect learners' capacity for kinaesthetic thinking with digital learning environments.",
+    "We built on 40 years of previous research with technologies such as Logo and programmable Turtles, but used tangibles to explore possibilities for new kinds of learning experiences in mathematics and science.",
+    "Funded by BECTA. Tech: infrared pointers, Arduino, BoeBots, Sun SPOTs, Processing, Java."
+   ],
+   "links": [
+    {
+     "label": "Project page (London Knowledge Lab)",
+     "url": "http://www.lkl.ac.uk/cms/index.php?option=com_content&task=view&id=290&Itemid=91"
+    }
+   ],
+   "images": [
+    {
+     "src": "/projects/spot-on-1.jpg",
+     "alt": "Spot ON, photo 1 of 12"
+    },
+    {
+     "src": "/projects/spot-on-2.jpg",
+     "alt": "Spot ON, photo 2 of 12"
+    },
+    {
+     "src": "/projects/spot-on-3.jpg",
+     "alt": "Spot ON, photo 3 of 12"
+    },
+    {
+     "src": "/projects/spot-on-4.jpg",
+     "alt": "Spot ON, photo 4 of 12"
+    },
+    {
+     "src": "/projects/spot-on-5.jpg",
+     "alt": "Spot ON, photo 5 of 12"
+    },
+    {
+     "src": "/projects/spot-on-6.jpg",
+     "alt": "Spot ON, photo 6 of 12"
+    },
+    {
+     "src": "/projects/spot-on-7.jpg",
+     "alt": "Spot ON, photo 7 of 12"
+    },
+    {
+     "src": "/projects/spot-on-8.jpg",
+     "alt": "Spot ON, photo 8 of 12"
+    },
+    {
+     "src": "/projects/spot-on-9.jpg",
+     "alt": "Spot ON, photo 9 of 12"
+    },
+    {
+     "src": "/projects/spot-on-10.jpg",
+     "alt": "Spot ON, photo 10 of 12"
+    },
+    {
+     "src": "/projects/spot-on-11.jpg",
+     "alt": "Spot ON, photo 11 of 12"
+    },
+    {
+     "src": "/projects/spot-on-12.jpg",
+     "alt": "Spot ON, photo 12 of 12"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "ycn",
+   "shelf": "projects",
+   "title": "Young Creatives Network",
+   "year": "2008",
+   "sort": 2008.1,
+   "role": "Client project, TinkerLondon",
+   "collaborators": [
+    {
+     "name": "YCN (client)"
+    }
+   ],
+   "tags": [
+    "physical computing",
+    "installation"
+   ],
+   "summary": "An RFID voting kiosk and hundreds of glowing helium balloons for a design showcase.",
+   "description": [
+    "This was a client project at TinkerLondon for YCN, who host a designers' showcase event annually. We created an interactive kiosk system that allowed guests to select their favourite work using RFID VIP cards.",
+    "We also created a balloon display that used Atmel CPUs (ATtiny) to display a glowing pattern within hundreds of giant helium balloons. These were released into the wild in London after the event.",
+    "Tech: Arduino, RFID tags, mixed hardware."
+   ],
+   "links": [],
+   "images": [
+    {
+     "src": "/projects/ycn-1.jpg",
+     "alt": "Young Creatives Network, photo 1 of 8"
+    },
+    {
+     "src": "/projects/ycn-2.jpg",
+     "alt": "Young Creatives Network, photo 2 of 8"
+    },
+    {
+     "src": "/projects/ycn-3.jpg",
+     "alt": "Young Creatives Network, photo 3 of 8"
+    },
+    {
+     "src": "/projects/ycn-4.jpg",
+     "alt": "Young Creatives Network, photo 4 of 8"
+    },
+    {
+     "src": "/projects/ycn-5.jpg",
+     "alt": "Young Creatives Network, photo 5 of 8"
+    },
+    {
+     "src": "/projects/ycn-6.jpg",
+     "alt": "Young Creatives Network, photo 6 of 8"
+    },
+    {
+     "src": "/projects/ycn-7.jpg",
+     "alt": "Young Creatives Network, photo 7 of 8"
+    },
+    {
+     "src": "/projects/ycn-8.jpg",
+     "alt": "Young Creatives Network, photo 8 of 8"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "generativeart",
+   "shelf": "projects",
+   "title": "Generative Art",
+   "year": "2006–2008",
+   "sort": 2007,
+   "role": "Artist",
+   "collaborators": [],
+   "tags": [
+    "art",
+    "data visualization"
+   ],
+   "summary": "Prints grown from context-free grammars.",
+   "description": [
+    "My work explores the use of information as a medium of creative expression in a variety of manifestations. It comprises both images and interactive projects, and often employs software and hardware systems.",
+    "These images were generated using context-free grammars, which can generate abstract forms from relatively simple sets of instructions. In this series, the rules describe how to build the structure rather than the location and characteristics of branches and leaves.",
+    "Giclée prints, 2006 to 2008."
+   ],
+   "links": [],
+   "images": [
+    {
+     "src": "/projects/generativeart-1.jpg",
+     "alt": "Generative Art, photo 1 of 7"
+    },
+    {
+     "src": "/projects/generativeart-2.jpg",
+     "alt": "Generative Art, photo 2 of 7"
+    },
+    {
+     "src": "/projects/generativeart-3.jpg",
+     "alt": "Generative Art, photo 3 of 7"
+    },
+    {
+     "src": "/projects/generativeart-4.jpg",
+     "alt": "Generative Art, photo 4 of 7"
+    },
+    {
+     "src": "/projects/generativeart-5.jpg",
+     "alt": "Generative Art, photo 5 of 7"
+    },
+    {
+     "src": "/projects/generativeart-6.jpg",
+     "alt": "Generative Art, photo 6 of 7"
+    },
+    {
+     "src": "/projects/generativeart-7.jpg",
+     "alt": "Generative Art, photo 7 of 7"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "brockenspiel",
+   "shelf": "projects",
+   "title": "Brockenspiel",
+   "year": "",
+   "sort": 2000,
+   "role": "Designer and maker",
+   "collaborators": [],
+   "tags": [
+    "physical computing",
+    "sound"
+   ],
+   "summary": "A swipe-card reader that plays the numbers on credit cards as music.",
+   "description": [
+    "The Brockenspiel is a musical swipe card reader. It plays the numbers that are encoded on the magnetic stripe of credit cards and access cards, turning the invisibly encoded data on our pocketfuls of cards into something melodious.",
+    "It also reads and plays barcodes, with an optional barcode scanner plugged in. The Brockenspiel was featured on the BBC's Tech Know series."
+   ],
+   "links": [],
+   "images": [
+    {
+     "src": "/projects/brockenspiel-1.jpg",
+     "alt": "Brockenspiel, photo 1 of 10"
+    },
+    {
+     "src": "/projects/brockenspiel-2.jpg",
+     "alt": "Brockenspiel, photo 2 of 10"
+    },
+    {
+     "src": "/projects/brockenspiel-3.jpg",
+     "alt": "Brockenspiel, photo 3 of 10"
+    },
+    {
+     "src": "/projects/brockenspiel-4.jpg",
+     "alt": "Brockenspiel, photo 4 of 10"
+    },
+    {
+     "src": "/projects/brockenspiel-5.jpg",
+     "alt": "Brockenspiel, photo 5 of 10"
+    },
+    {
+     "src": "/projects/brockenspiel-6.jpg",
+     "alt": "Brockenspiel, photo 6 of 10"
+    },
+    {
+     "src": "/projects/brockenspiel-7.jpg",
+     "alt": "Brockenspiel, photo 7 of 10"
+    },
+    {
+     "src": "/projects/brockenspiel-8.jpg",
+     "alt": "Brockenspiel, photo 8 of 10"
+    },
+    {
+     "src": "/projects/brockenspiel-9.jpg",
+     "alt": "Brockenspiel, photo 9 of 10"
+    },
+    {
+     "src": "/projects/brockenspiel-10.jpg",
+     "alt": "Brockenspiel, photo 10 of 10"
+    }
+   ],
+   "tile": null
+  },
+  {
+   "slug": "hcde536-showcase",
+   "shelf": "students",
+   "title": "HCDE 536 showcase",
+   "year": "Autumn 2026",
+   "sort": 2026.9,
+   "role": "Instructor",
+   "collaborators": [],
+   "tags": [
+    "showcase"
+   ],
+   "summary": "Final projects from this term's class, posted by the students.",
+   "description": [
+    "Students in HCDE 536 publish their own final projects here, each with a photo, a description and a link."
+   ],
+   "links": [
+    {
+     "label": "Open the showcase",
+     "url": "/hcde536/"
+    }
+   ],
+   "images": [],
+   "tile": {
+    "color": "#7C3AED",
+    "label": "HCDE 536",
+    "sub": "Student showcase"
+   }
+  },
+  {
+   "slug": "hcde530-mp2",
+   "shelf": "students",
+   "title": "HCDE 530 Mini Project 2",
+   "year": "Spring 2026",
+   "sort": 2026.5,
+   "role": "Instructor",
+   "collaborators": [],
+   "tags": [
+    "showcase"
+   ],
+   "summary": "Forty student prototypes from the spring term.",
+   "description": [
+    "The full collection of Mini Project 2 work from HCDE 530, Spring 2026, grouped by theme."
+   ],
+   "links": [
+    {
+     "label": "Open the collection",
+     "url": "/hcde530/"
+    }
+   ],
+   "images": [],
+   "tile": {
+    "color": "#5B21B6",
+    "label": "HCDE 530",
+    "sub": "40 projects"
+   }
+  },
+  {
+   "slug": "hcde530-redesign",
+   "shelf": "students",
+   "title": "HCDE 530 course redesign",
+   "year": "2026",
+   "sort": 2026.4,
+   "role": "Course lead",
+   "collaborators": [],
+   "tags": [
+    "pedagogy"
+   ],
+   "summary": "How the course was redesigned around new projects.",
+   "description": [
+    "Example item. The write-up of the HCDE 530 course redesign."
+   ],
+   "links": [
+    {
+     "label": "Read the write-up",
+     "url": "/docs/hcde530_redesign_writeup_fourth_draft.html"
+    }
+   ],
+   "images": [],
+   "tile": {
+    "color": "#3b2c8f",
+    "label": "Redesign",
+    "sub": "HCDE 530"
+   }
+  },
+  {
+   "slug": "abet-dashboard",
+   "shelf": "students",
+   "title": "ABET curriculum dashboard",
+   "year": "2026",
+   "sort": 2026.3,
+   "role": "Designer and analyst",
+   "collaborators": [],
+   "tags": [
+    "data visualization",
+    "pedagogy"
+   ],
+   "summary": "How each HCDE course counts toward ABET engineering credit.",
+   "description": [
+    "Example item. An interactive dashboard of each HCDE course's estimated engineering design and engineering science credit, with confidence ratings."
+   ],
+   "links": [
+    {
+     "label": "Open the dashboard",
+     "url": "/viz/ABET_Dashboard/criterion5b_dashboard.html"
+    }
+   ],
+   "images": [],
+   "tile": {
+    "color": "#0b5d4b",
+    "label": "ABET",
+    "sub": "Criterion 5b"
+   }
+  },
+  {
+   "slug": "claude-skills",
+   "shelf": "students",
+   "title": "Claude skills for teaching",
+   "year": "2026",
+   "sort": 2026.2,
+   "role": "Author",
+   "collaborators": [],
+   "tags": [
+    "AI in teaching"
+   ],
+   "summary": "Reusable instructions for feedback, schedules and assessment design.",
+   "description": [
+    "Example item. Skills for student feedback, course schedules and competency-based assessment."
+   ],
+   "links": [],
+   "images": [],
+   "tile": {
+    "color": "#1f2937",
+    "label": "Skills",
+    "sub": "Example item"
+   }
+  }
+ ]
+}

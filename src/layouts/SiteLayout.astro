@@ -1,0 +1,62 @@
+---
+import "../styles/site.css";
+
+type NavKey = "projects" | "teaching" | "students" | "viz" | "about";
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: NavKey;
+}
+
+const {
+  title,
+  description = "Brock Craft, Associate Teaching Professor in Human Centered Design & Engineering at the University of Washington.",
+  active,
+} = Astro.props;
+
+// Teaching & Scholarship and Visualization Design still live on the old site until their pages are built.
+const nav: { key: NavKey; label: string; href: string }[] = [
+  { key: "projects", label: "Projects", href: "/" },
+  { key: "teaching", label: "Teaching & Scholarship", href: "https://www.brockcraft.com/teaching-publications" },
+  { key: "students", label: "Students' work", href: "/studentwork/" },
+  { key: "viz", label: "Visualization Design", href: "https://www.brockcraft.com/visualization-design" },
+  { key: "about", label: "About", href: "/about" },
+];
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-top">
+      <div class="wrap">
+        <a class="site-name" href="/">Brock Craft<small>Associate Teaching Professor, HCDE, University of Washington</small></a>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={active === n.key ? "page" : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="site-main">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <span>&copy; {new Date().getFullYear()} Brock Craft &middot; Human Centered Design &amp; Engineering, University of Washington</span>
+      </div>
+    </footer>
+  </body>
+</html>
