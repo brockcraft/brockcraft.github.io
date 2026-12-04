@@ -24,7 +24,7 @@ export interface SiteItem {
 
 export const SHELVES: Record<Shelf, { title: string; seeAll: string }> = {
   projects: { title: "Projects", seeAll: "/projects/" },
-  students: { title: "Students' work", seeAll: "/studentwork/" },
+  students: { title: "Students’ work", seeAll: "/studentwork/" },
 };
 
 async function fromSupabase(): Promise<SiteItem[] | null> {

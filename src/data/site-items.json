@@ -101,7 +101,7 @@
    ],
    "links": [
     {
-     "label": "Publisher's page",
+     "label": "Publisher’s page",
      "url": "http://www.dummies.com/store/product/Arduino-Projects-For-Dummies.productCd-1118551478,navId-322496.html"
     }
    ],
@@ -210,7 +210,7 @@
    "summary": "An app that replaced a paper survey of mammals seen on UK roads.",
    "description": [
     "An iPhone app for gathering data on mammals found on UK roadways. It replaces a paper-and-pencil survey with a picture gallery, and records GPS and timestamps in the background.",
-    "Data is uploaded to the server of the People's Trust for Endangered Species for their long-term study of endangered mammals."
+    "Data is uploaded to the server of the People’s Trust for Endangered Species for their long-term study of endangered mammals."
    ],
    "links": [
     {
@@ -238,7 +238,7 @@
    ],
    "summary": "Two days of London bike hire journeys, animated.",
    "description": [
-    "This visualisation was created from data scraped from London's bicycle hire scheme website over a two-day period in 2011. It shows movement of bicycles from the periphery of the city to its core as commuters move in and out of the city throughout the day.",
+    "This visualisation was created from data scraped from London’s bicycle hire scheme website over a two-day period in 2011. It shows movement of bicycles from the periphery of the city to its core as commuters move in and out of the city throughout the day.",
     "It was created with Processing, Python, and shell scripts."
    ],
    "links": [
@@ -344,10 +344,10 @@
     "installation",
     "art"
    ],
-   "summary": "A framed array of twelve iPod touches showing David Hockney's iPhone drawings.",
+   "summary": "A framed array of twelve iPod touches showing David Hockney’s iPhone drawings.",
    "description": [
     "As 2009 drew to a close, TinkerLondon were approached by The Evening Standard to create a unique piece of design based on the work of David Hockney, who by 2008 was drawing on the then new Apple iPhone, using the Brushes application.",
-    "As a tribute, we designed iHockney: a framed array of twelve iPod touches, each displaying selections of Hockney's original drawings. The interplay of these small devices displaying art in a strong pattern, framed in a traditional way, reflects Hockney's own mixing of artistic tools old and new.",
+    "As a tribute, we designed iHockney: a framed array of twelve iPod touches, each displaying selections of Hockney’s original drawings. The interplay of these small devices displaying art in a strong pattern, framed in a traditional way, reflects Hockney’s own mixing of artistic tools old and new.",
     "iHockney is a permanent fixture in the office of Evening Standard editor Geordie Greig."
    ],
    "links": [],
@@ -459,7 +459,7 @@
    ],
    "summary": "A research system that helps teachers design technology-enhanced learning.",
    "description": [
-    "Learning Design Support Environment (LDSE) was a UK research council-funded project working on an interactive system to scaffold teachers' decision-making, from basic planning to creative Technology-Enhanced Learning (TEL) design.",
+    "Learning Design Support Environment (LDSE) was a UK research council-funded project working on an interactive system to scaffold teachers’ decision-making, from basic planning to creative Technology-Enhanced Learning (TEL) design.",
     "As a Research Fellow on the project I conducted user requirements research, designed the information architecture and prototyped the UI for the software.",
     "Funded by EPSRC/ESRC. Tech: Flex, NetBeans, Processing, Adobe CS4."
    ],
@@ -516,7 +516,7 @@
    ],
    "summary": "Tangible widgets for learning 3-D and non-Euclidean geometry through movement.",
    "description": [
-    "This research investigated how learners may understand 3-D and non-Euclidean geometries by using bespoke Tangible Widgets and Sun Microsystems SPOTs as a digital extension of their bodily movements. These interactive objects served as an interface to connect learners' capacity for kinaesthetic thinking with digital learning environments.",
+    "This research investigated how learners may understand 3-D and non-Euclidean geometries by using bespoke Tangible Widgets and Sun Microsystems SPOTs as a digital extension of their bodily movements. These interactive objects served as an interface to connect learners’ capacity for kinaesthetic thinking with digital learning environments.",
     "We built on 40 years of previous research with technologies such as Logo and programmable Turtles, but used tangibles to explore possibilities for new kinds of learning experiences in mathematics and science.",
     "Funded by BECTA. Tech: infrared pointers, Arduino, BoeBots, Sun SPOTs, Processing, Java."
    ],
@@ -596,7 +596,7 @@
    ],
    "summary": "An RFID voting kiosk and hundreds of glowing helium balloons for a design showcase.",
    "description": [
-    "This was a client project at TinkerLondon for YCN, who host a designers' showcase event annually. We created an interactive kiosk system that allowed guests to select their favourite work using RFID VIP cards.",
+    "This was a client project at TinkerLondon for YCN, who host a designers’ showcase event annually. We created an interactive kiosk system that allowed guests to select their favourite work using RFID VIP cards.",
     "We also created a balloon display that used Atmel CPUs (ATtiny) to display a glowing pattern within hundreds of giant helium balloons. These were released into the wild in London after the event.",
     "Tech: Arduino, RFID tags, mixed hardware."
    ],
@@ -703,7 +703,7 @@
    "summary": "A swipe-card reader that plays the numbers on credit cards as music.",
    "description": [
     "The Brockenspiel is a musical swipe card reader. It plays the numbers that are encoded on the magnetic stripe of credit cards and access cards, turning the invisibly encoded data on our pocketfuls of cards into something melodious.",
-    "It also reads and plays barcodes, with an optional barcode scanner plugged in. The Brockenspiel was featured on the BBC's Tech Know series."
+    "It also reads and plays barcodes, with an optional barcode scanner plugged in. The Brockenspiel was featured on the BBC’s Tech Know series."
    ],
    "links": [],
    "images": [
@@ -761,7 +761,7 @@
    "tags": [
     "showcase"
    ],
-   "summary": "Final projects from this term's class, posted by the students.",
+   "summary": "Final projects from this term’s class, posted by the students.",
    "description": [
     "Students in HCDE 536 publish their own final projects here, each with a photo, a description and a link."
    ],
@@ -848,7 +848,7 @@
    ],
    "summary": "How each HCDE course counts toward ABET engineering credit.",
    "description": [
-    "Example item. An interactive dashboard of each HCDE course's estimated engineering design and engineering science credit, with confidence ratings."
+    "Example item. An interactive dashboard of each HCDE course’s estimated engineering design and engineering science credit, with confidence ratings."
    ],
    "links": [
     {
