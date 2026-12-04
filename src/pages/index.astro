@@ -4,7 +4,7 @@ import ItemBrowser from "../components/site/ItemBrowser";
 import { SHELVES, getSiteItems } from "../lib/siteItems";
 
 const items = await getSiteItems();
-const shelves = (["projects", "students"] as const).map((key) => ({ key, ...SHELVES[key] }));
+const shelves = (["teaching", "projects"] as const).map((key) => ({ key, ...SHELVES[key] }));
 ---
 
 <SiteLayout title="Brock Craft" active="projects">
