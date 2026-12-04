@@ -2,7 +2,7 @@
 // Read once at build time: from Supabase (public.site_items_public) when it answers,
 // otherwise from the snapshot in src/data/site-items.json.
 import snapshot from "../data/site-items.json";
-import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabase";
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabaseConfig";
 
 export type Shelf = "projects" | "students";
 

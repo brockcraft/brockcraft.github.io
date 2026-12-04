@@ -1,10 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 
-// Public values: the project URL and the publishable key are meant to ship in
-// browser code. Row-level security in supabase/migrations decides what they can do.
+import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "./supabaseConfig";
+
 // Never put the secret (service-role) key here or anywhere in this repo.
-export const SUPABASE_URL = "https://xqgkyyoqymifmpylrwut.supabase.co";
-export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_q2pL8_YtWrAE0X-IqLBqQw_2J-t6d4J";
+export { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL };
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true },
