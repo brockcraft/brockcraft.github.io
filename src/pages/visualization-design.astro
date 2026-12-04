@@ -1,0 +1,113 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const stages = [
+  {
+    name: "Requirements",
+    text: "Gather functional, data and usability requirements with standard methods such as dataflow diagrams, entity-relationship models, task analysis and interviews.",
+  },
+  {
+    name: "Design sessions",
+    text: "Stakeholders sketch on paper in participatory workshops to explore the design problem. Design patterns supply known solutions for visual abstractions, interactions and layouts.",
+  },
+  {
+    name: "Prototyping",
+    text: "Engineers who took part in the design sessions build prototypes from the refined requirements. SoViz leaves the technology choices to them.",
+  },
+  {
+    name: "Evaluation",
+    text: "Usability testing and user feedback feed further sketching sessions. The cycle repeats until the software is ready to release.",
+  },
+];
+
+const sketches = [
+  "invite comment and discussion",
+  "suggest alternatives",
+  "explore aspects of a design problem",
+  "question assumptions about the problem",
+  "propose solutions",
+  "help others see a problem from another designer’s perspective",
+];
+
+const patterns = [
+  "record known solutions, so teams don’t solve the same problem twice",
+  "are specific to a context, which general guidelines are not",
+  "link to related patterns that work together",
+  "keep design knowledge in a shared, known place",
+  "use plain language, so end users can take part in design",
+];
+
+const papers = [
+  { label: "Sketching Sketching: Outlines of a Collaborative Design Method (British HCI 2009)", href: "http://www.mendeley.com/c/4631843413/p/490441/craft-2009-sketching-sketching--outlines-of-a-collaborative-design-method/" },
+  { label: "Directions for Methodological Research in Information Visualization (IV 2008)", href: "http://www.mendeley.com/c/4631843503/p/490441/craft-2008-directions-for-methodological-research-in-information-visualization/" },
+];
+---
+
+<SiteLayout title="Visualization Design | Brock Craft" active="viz" description="SoViz, a participatory method for designing information visualization software using sketching and design patterns.">
+  <div class="wrap page-head">
+    <h1>Visualization Design</h1>
+    <p>
+      SoViz is the method I developed in my PhD research for designing information visualization software. Most
+      models of visualization design describe what a visualization should contain. SoViz describes how to get there,
+      by bringing participatory design into the process through sketching and design patterns.
+    </p>
+  </div>
+
+  <div class="wrap viz">
+    <section aria-labelledby="h-process">
+      <h2 id="h-process">The process</h2>
+      <ol class="viz-steps">
+        {stages.map((s) => (
+          <li>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <div class="viz-two">
+      <section aria-labelledby="h-sketch">
+        <h2 id="h-sketch">Why sketching</h2>
+        <p>
+          Visualizations are visual, so the whole team should explore them visually, with paper and pencil. Sketches
+          move ideas out of one designer’s head where others can change or reject them. Following
+          <a href="https://www.billbuxton.com/">Bill Buxton</a>, sketches:
+        </p>
+        <ul>{sketches.map((s) => <li>{s}</li>)}</ul>
+      </section>
+
+      <section aria-labelledby="h-patterns">
+        <h2 id="h-patterns">Why design patterns</h2>
+        <p>
+          Design patterns came from architecture, through Christopher Alexander, and were taken up by software
+          engineering. Visualization expertise is often missing from a design team. Patterns:
+        </p>
+        <ul>{patterns.map((s) => <li>{s}</li>)}</ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="h-read">
+      <h2 id="h-read">Read more</h2>
+      <ul class="viz-links">
+        {papers.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+        <li><a href="/teaching-publications#publications">All publications</a></li>
+      </ul>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .viz section { padding-top: 22px; }
+  .viz h2 { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 12px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .viz p { margin: 0 0 10px; max-width: 72ch; }
+  .viz ul { margin: 0; padding-left: 1.2em; }
+  .viz li { padding: 2px 0; }
+  .viz-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; counter-reset: step; }
+  .viz-steps li { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); counter-increment: step; }
+  .viz-steps h3 { font-size: 18px; margin: 0 0 6px; }
+  .viz-steps h3::before { content: counter(step) ". "; color: var(--accent); }
+  .viz-steps p { margin: 0; font-size: 16px; color: var(--muted); }
+  .viz-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 40px; }
+  .viz-links { list-style: none; padding: 0 !important; }
+</style>
