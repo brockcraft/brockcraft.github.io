@@ -1,20 +1,18 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { clients, courses, mendeleyProfile, publications, supervisions, talks } from "../data/teaching";
+import { clients, courses, mendeleyProfile, publications } from "../data/teaching";
 
 const sections = [
   { id: "courses", label: "Courses" },
   { id: "publications", label: "Publications" },
-  { id: "supervision", label: "PhD supervision" },
-  { id: "talks", label: "Talks" },
   { id: "consultancy", label: "Consultancy" },
 ];
 ---
 
-<SiteLayout title="Teaching & Scholarship | Brock Craft" active="teaching" description="Courses taught, selected publications, PhD supervision, invited talks and consultancy clients of Brock Craft.">
+<SiteLayout title="Teaching & Scholarship | Brock Craft" active="teaching" description="Courses taught, selected publications and consultancy clients of Brock Craft.">
   <div class="wrap page-head">
     <h1>Teaching &amp; Scholarship</h1>
-    <p>Courses I have taught, selected publications, PhD supervision, invited talks and consultancy.</p>
+    <p>Courses I have taught, selected publications and consultancy.</p>
     <nav class="ts-jump" aria-label="On this page">
       {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
     </nav>
@@ -49,30 +47,6 @@ const sections = [
       <p><a class="ts-more" href={mendeleyProfile}>Full publication list on Mendeley &rarr;</a></p>
     </section>
 
-    <section id="supervision" aria-labelledby="h-sup">
-      <h2 id="h-sup">PhD supervision</h2>
-      <ul class="ts-plain">
-        {supervisions.map((s) => (
-          <li>
-            {s.url ? <a href={s.url}>{s.name}</a> : s.name}
-            <span class="ts-sub">“{s.title}”</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section id="talks" aria-labelledby="h-talks">
-      <h2 id="h-talks">Invited talks and seminars</h2>
-      <ul class="ts-plain">
-        {talks.map((t) => (
-          <li>
-            “{t.title}”
-            <span class="ts-sub">{t.venueUrl ? <a href={t.venueUrl}>{t.venue}</a> : t.venue}, {t.date}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-
     <section id="consultancy" aria-labelledby="h-cons">
       <h2 id="h-cons">Consultancy clients</h2>
       <ul class="ts-clients">
@@ -104,8 +78,6 @@ const sections = [
   .ts-sub { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
   .ts-more { font-weight: 600; }
 
-  .ts-plain { max-width: 82ch; }
-  .ts-plain li { padding: 6px 0; }
   .ts-clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 40px; }
 
   @media (max-width: 700px) {

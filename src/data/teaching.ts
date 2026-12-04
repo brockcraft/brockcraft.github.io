@@ -178,36 +178,6 @@ export const publications: { title: string; authors: string; venue: string; year
 
 export const mendeleyProfile = "http://www.mendeley.com/profiles/brock-craft/";
 
-export const supervisions: { name: string; url?: string; title: string }[] = [
-  { name: "Michaela French", url: "http://michaelafrench.com/", title: "Light and the Experience of Wonder" },
-  { name: "Yiyun Kang", url: "http://yiyunkang.com/", title: "Experience Resolution in Digital Public Space: Design, Narrative, and Perception" },
-  { name: "Jimmy Tidey", title: "Reframing space through projection: Studying mediated spatial experiences" },
-];
-
-export const talks: { title: string; venue: string; venueUrl?: string; date: string; note?: string }[] = [
-  { title: "Connecting the Physical and the Digital", venue: "Art.on.Wires", venueUrl: "http://art-on-wires.org/", date: "25 May 2011" },
-  { title: "Of Bits and Bikes (Visualisation of Barclays Cycle Hire Scheme Data)", venue: "sameAs", venueUrl: "http://sameas.us/", date: "28 March 2011" },
-  { title: "Notes on Visual Representation", venue: "University of the Arts London, London College of Communication, MA in Information Environments", date: "4 February 2011" },
-  { title: "Prototyping for Learning Technologies", venue: "Institute of Education, MSc in Learning Technologies", date: "1 February 2011" },
-  { title: "Representing Ideas and Pedagogies", venue: "Institute of Education, MSc in Learning Technologies", date: "14 December 2010" },
-  { title: "Making and Hacking: Creating the Internet of Things", venue: "Metropolitan Works, London Metropolitan University", date: "8 December 2010" },
-  { title: "The Internet of Things", venue: "Hyper Island seminar", date: "23 September 2010" },
-  { title: "TEL it to the People: Technology-Enhanced Learning and the Making and Hacking Communities", venue: "University of Nottingham, Learning Sciences Research Institute", venueUrl: "http://www.nottingham.ac.uk/", date: "8 June 2010" },
-  { title: "Sketching and Design Thinking", venue: "Cimex LLC", date: "7 December 2009" },
-  { title: "TEL it to the People: Technology-Enhanced Learning and the Making and Hacking Communities", venue: "Open University, Department of Computing", venueUrl: "http://www.open.ac.uk/", date: "21 October 2009" },
-  { title: "Arduino Beginner’s Workshop", venue: "tweak! festival", date: "22 September 2009" },
-  { title: "Visualisation Design and Information Graphics", venue: "Foviance LLC", date: "10 September 2009" },
-  { title: "Prototyping Physical Computing with Arduino (tutorial)", venue: "BCS-HCI", date: "4 September 2009" },
-  { title: "Investigating Technology Design With Qualitative Research Methods", venue: "Open University, Practitioner Research into Aspects of Teaching and Learning (PRATLe) series", date: "28 February 2008" },
-  { title: "Sketching and Design for the User Experience", venue: "UCL Human Centred Systems Group", date: "27 February 2008" },
-  { title: "Sketching the User Interface", venue: "Imperial College London", date: "26 November 2007 and 22 November 2008" },
-  { title: "Computer Generated Art with Context-Free Grammars", venue: "London Knowledge Lab", date: "9 October 2007" },
-  { title: "Using Sketching to Support Visualisation Design", venue: "UCL Interaction Centre", date: "18 December 2006" },
-  { title: "Gamelan Playtime: an Interactive Installation at Royal Festival Hall", venue: "Dorkbot London", date: "November 2006" },
-  { title: "Visualising Visualisations: Sketching and Design Methodology", venue: "Open University, Department of Computer Science", date: "17 May 2006" },
-  { title: "User Experiences with Security in e-Science Grids: Lessons & Opportunities (with Prof. M. Angela Sasse)", venue: "Oxford Internet Institute", venueUrl: "https://www.oii.ox.ac.uk/", date: "15 May 2006" },
-];
-
 export const clients: { name: string; url?: string }[] = [
   { name: "People’s Trust for Endangered Species", url: "https://ptes.org/" },
   { name: "Institute of Zoology", url: "https://www.zsl.org/science" },
