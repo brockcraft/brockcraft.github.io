@@ -2,7 +2,7 @@ import type { Session } from "@supabase/supabase-js";
 import { AnimatePresence, LayoutGroup, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { countWords, showcaseImageUrl, supabase, SHOWCASE_BUCKET } from "../../lib/supabase";
-import { COLLECTION, COURSE, COURSE_LABEL, LIMITS, SHOWCASE_PATH, SUBMIT_PATH, TERM } from "./config";
+import { HCDE536, type ShowcaseConfig } from "./config";
 import { clampCrop, loadImage, renderCrop, type Crop } from "./cropImage";
 import { Card, Detail, GALLERY_CSS, type PublicEntry } from "./ShowcaseGallery";
 import { SHOWCASE_CSS } from "./styles";
@@ -47,7 +47,7 @@ const EMPTY: Fields = {
 const ENTRY_COLUMNS =
   "id,title,display_name,summary,description,setting,image_path,image_alt,image_credit,project_url,notes,consent_publish,consent_show_name,consent_photo,updated_at";
 
-type Phase = "loading" | "signedOut" | "notEnrolled" | "form" | "error";
+type Phase = "loading" | "signedOut" | "notEnrolled" | "noEntry" | "deleted" | "form" | "error";
 
 interface PhotoDraft {
   img: HTMLImageElement;
@@ -85,17 +85,18 @@ function authErrorFromUrl(): string | null {
   return "Sign-in did not complete. Try again.";
 }
 
-function validate(f: Fields, hasPhoto: boolean): string[] {
+function validate(f: Fields, hasPhoto: boolean, cfg: ShowcaseConfig): string[] {
+  const LIMITS = cfg.limits;
   const problems: string[] = [];
   if (!f.title.trim()) problems.push("Add a project title.");
   const sw = countWords(f.summary);
-  if (sw === 0) problems.push("Add a one-line summary.");
-  if (sw > LIMITS.summaryWords) problems.push(`Shorten the summary to ${LIMITS.summaryWords} words or fewer.`);
+  if (cfg.fields.summary && sw === 0) problems.push("Add a one-line summary.");
+  if (cfg.fields.summary && sw > LIMITS.summaryWords) problems.push(`Shorten the summary to ${LIMITS.summaryWords} words or fewer.`);
   const dw = countWords(f.description);
   if (dw < LIMITS.descriptionMin || dw > LIMITS.descriptionMax)
     problems.push(`Write a description of ${LIMITS.descriptionMin} to ${LIMITS.descriptionMax} words (now ${dw}).`);
-  if (!f.setting?.trim()) problems.push("Add the setting.");
-  if (!hasPhoto) problems.push("Add a photo.");
+  if (cfg.fields.setting && !f.setting?.trim()) problems.push("Add the setting.");
+  if (cfg.requirePhoto && !hasPhoto) problems.push("Add a photo.");
   if (hasPhoto && !f.image_alt?.trim()) problems.push("Describe the photo for screen reader users.");
   const url = f.project_url?.trim();
   if (url && !/^https:\/\/\S+\.\S+/.test(url)) problems.push("Check the project link. It should start with https://");
@@ -227,9 +228,49 @@ function CardPreview({ fields, photoSrc }: { fields: Fields; photoSrc: string | 
   );
 }
 
+// ─── Delete confirmation ──────────────────────────────────────────────────────
+
+function ConfirmDelete({ busy, onCancel, onConfirm }: { busy: boolean; onCancel: () => void; onConfirm: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !busy && onCancel();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [busy, onCancel]);
+  return (
+    <>
+      <div className="sc-backdrop" onClick={busy ? undefined : onCancel} aria-hidden />
+      <div className="sc-modal-wrap" onClick={busy ? undefined : onCancel}>
+        <div
+          className="sc-confirm"
+          role="alertdialog"
+          aria-modal
+          aria-labelledby="sc-confirm-title"
+          aria-describedby="sc-confirm-text"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <h2 id="sc-confirm-title">Delete your entry?</h2>
+          <p id="sc-confirm-text">It will be removed from the showcase. This can't be undone.</p>
+          <div className="sc-confirm__actions">
+            <button type="button" className="sc-button" onClick={onCancel} disabled={busy} autoFocus>
+              Cancel
+            </button>
+            <button type="button" className="sc-button sc-button--danger-solid" onClick={onConfirm} disabled={busy}>
+              {busy ? "Deleting…" : "Delete"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
 // ─── Main component ───────────────────────────────────────────────────────────
 
-export default function SubmitForm() {
+export default function SubmitForm({ config = HCDE536 }: { config?: ShowcaseConfig }) {
+  const cfg = config;
+  const { course: COURSE, term: TERM, collection: COLLECTION, courseLabel: COURSE_LABEL, limits: LIMITS } = cfg;
+  const SHOWCASE_PATH = cfg.showcasePath;
+  const SUBMIT_PATH = cfg.submitPath;
   const [phase, setPhase] = useState<Phase>("loading");
   const [session, setSession] = useState<Session | null>(null);
   const [closesAt, setClosesAt] = useState<string | null>(null);
@@ -269,6 +310,18 @@ export default function SubmitForm() {
       setPhase("notEnrolled");
       return;
     }
+    if (cfg.claim) {
+      const { error: claimError } = await supabase.rpc("claim_showcase_entry", {
+        p_course: COURSE,
+        p_term: TERM,
+        p_collection: COLLECTION,
+      });
+      if (claimError) {
+        setFatal("Your entry could not load. Refresh the page to try again.");
+        setPhase("error");
+        return;
+      }
+    }
     const { data, error } = await supabase
       .from("showcase_entries")
       .select(ENTRY_COLUMNS)
@@ -298,6 +351,10 @@ export default function SubmitForm() {
         consent_show_name: e.consent_show_name,
         consent_photo: e.consent_photo,
       });
+    } else if (!cfg.allowCreate) {
+      setEntry(null);
+      setPhase("noEntry");
+      return;
     } else {
       const fullName = (s.user.user_metadata?.full_name as string | undefined) ?? "";
       setEntry(null);
@@ -308,7 +365,7 @@ export default function SubmitForm() {
 
   useEffect(() => {
     if (session === null) {
-      setPhase((p) => (p === "loading" || p === "form" || p === "notEnrolled" ? "signedOut" : p));
+      setPhase((p) => (p === "loading" || p === "form" || p === "notEnrolled" || p === "noEntry" || p === "deleted" ? "signedOut" : p));
       return;
     }
     loadEntry(session);
@@ -384,7 +441,7 @@ export default function SubmitForm() {
     e.preventDefault();
     if (!session) return;
     const hasPhoto = Boolean(photo || entry?.image_path);
-    const found = validate(fields, hasPhoto);
+    const found = validate(fields, hasPhoto, cfg);
     setProblems(found);
     setSaved(null);
     if (found.length) return;
@@ -450,6 +507,31 @@ export default function SubmitForm() {
     }
   };
 
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const onDelete = async () => {
+    if (!entry) return;
+    setSaving(true);
+    setProblems([]);
+    setSaved(null);
+    const { data, error } = await supabase.from("showcase_entries").delete().eq("id", entry.id).select("id");
+    setSaving(false);
+    if (error || !data || data.length === 0) {
+      setProblems([
+        isOpen
+          ? "Your entry could not be deleted. Sign out, sign in again, and retry."
+          : "The showcase is closed, so entries cannot be deleted.",
+      ]);
+      return;
+    }
+    setEntry(null);
+    setPhoto(null);
+    setPhotoPreview(null);
+    setConfirmDelete(false);
+    setFields({ ...EMPTY, display_name: (session?.user.user_metadata?.full_name as string | undefined) ?? "" });
+    setPhase("deleted");
+  };
+
   const savedPhotoUrl = showcaseImageUrl(entry?.image_path);
   const previewSrc = photoPreview ?? (photo ? null : savedPhotoUrl);
   const summaryWords = countWords(fields.summary);
@@ -460,10 +542,10 @@ export default function SubmitForm() {
     <div className="sc sc--submit">
       <style>{SHOWCASE_CSS + GALLERY_CSS}</style>
       <header className="sc-header">
-        <p className="sc-kicker">{COURSE_LABEL} final project showcase</p>
-        <h1>Add your project to the showcase</h1>
+        <p className="sc-kicker">{cfg.kicker}</p>
+        <h1>{cfg.heading}</h1>
         <p>
-          Share a photo and a short description of your final project. Entries appear on the{" "}
+          {cfg.intro} Entries appear on the{" "}
           <a href={SHOWCASE_PATH}>public showcase page</a>. Taking part is optional and has no effect on your grade.
         </p>
         {deadline && (
@@ -518,6 +600,36 @@ export default function SubmitForm() {
         </section>
       )}
 
+      {phase === "noEntry" && (
+        <section className="sc-panel">
+          <h2>No project found for this account</h2>
+          <p>
+            You signed in as <strong>{email}</strong>, and no {COURSE_LABEL} project is linked to it. Email Brock at{" "}
+            <a href="mailto:bcraft@uw.edu">bcraft@uw.edu</a> with the address you used.
+          </p>
+          <button type="button" className="sc-button" onClick={signOut}>
+            Sign out
+          </button>
+        </section>
+      )}
+
+      {phase === "deleted" && (
+        <section className="sc-panel">
+          <h2>Your entry was deleted</h2>
+          <p>
+            It is no longer on the <a href={SHOWCASE_PATH}>showcase</a>.
+          </p>
+          {cfg.allowCreate && isOpen && (
+            <button type="button" className="sc-button" onClick={() => setPhase("form")}>
+              Add a new entry
+            </button>
+          )}{" "}
+          <button type="button" className="sc-button" onClick={signOut}>
+            Sign out
+          </button>
+        </section>
+      )}
+
       {phase === "form" && (
         <>
           <div className="sc-signed-in">
@@ -541,7 +653,7 @@ export default function SubmitForm() {
             </p>
           )}
 
-          <div className="sc-layout">
+          <div className={cfg.fields.preview ? "sc-layout" : "sc-layout sc-layout--single"}>
             <form className="sc-form" onSubmit={onSave} noValidate>
               <fieldset disabled={!isOpen || saving}>
                 <label className="sc-field">
@@ -555,6 +667,8 @@ export default function SubmitForm() {
                   />
                 </label>
 
+                {cfg.fields.displayName && (
+                  <>
                 <label className="sc-field">
                   <span className="sc-label">Name(s) to show</span>
                   <span className="sc-help">
@@ -578,6 +692,10 @@ export default function SubmitForm() {
                   <span>Show these names with my entry.</span>
                 </label>
 
+                  </>
+                )}
+
+                {cfg.fields.summary && (
                 <label className="sc-field">
                   <span className="sc-label">One-line summary</span>
                   <span className="sc-help">Shown on the card. Up to {LIMITS.summaryWords} words.</span>
@@ -591,6 +709,7 @@ export default function SubmitForm() {
                     {summaryWords} / {LIMITS.summaryWords} words
                   </span>
                 </label>
+                )}
 
                 <label className="sc-field">
                   <span className="sc-label">Description</span>
@@ -616,6 +735,7 @@ export default function SubmitForm() {
                   </span>
                 </label>
 
+                {cfg.fields.setting && (
                 <label className="sc-field">
                   <span className="sc-label">Setting</span>
                   <span className="sc-help">Where the project is used, for example "a bus stop at night".</span>
@@ -627,6 +747,7 @@ export default function SubmitForm() {
                     onChange={(e) => set("setting", e.target.value)}
                   />
                 </label>
+                )}
 
                 <div className="sc-field">
                   <span className="sc-label">Photo</span>
@@ -744,14 +865,34 @@ export default function SubmitForm() {
                     {saving ? "Saving…" : entry ? "Save changes" : "Save entry"}
                   </button>
                 )}
+
+                {isOpen && entry && (
+                  <div className="sc-delete">
+                    <p className="sc-label">Delete your entry</p>
+                    <span className="sc-help">Removes your entry from the showcase.</span>
+                    <button type="button" className="sc-button sc-button--danger" onClick={() => setConfirmDelete(true)}>
+                      Delete entry
+                    </button>
+                  </div>
+                )}
               </fieldset>
             </form>
 
-            <aside className="sc-preview">
-              <p className="sc-label">Card preview</p>
-              <p className="sc-muted">Select the card to see the full view.</p>
-              <CardPreview fields={fields} photoSrc={previewSrc} />
-            </aside>
+            {confirmDelete && (
+              <ConfirmDelete
+                busy={saving}
+                onCancel={() => setConfirmDelete(false)}
+                onConfirm={onDelete}
+              />
+            )}
+
+            {cfg.fields.preview && (
+              <aside className="sc-preview">
+                <p className="sc-label">Card preview</p>
+                <p className="sc-muted">Select the card to see the full view.</p>
+                <CardPreview fields={fields} photoSrc={previewSrc} />
+              </aside>
+            )}
           </div>
         </>
       )}

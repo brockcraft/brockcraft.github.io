@@ -14,6 +14,8 @@ export const SHOWCASE_BUCKET = "showcase";
 
 export function showcaseImageUrl(path: string | null | undefined): string | null {
   if (!path) return null;
+  // Older collections keep their images in the site itself (e.g. /hcde530/images/...).
+  if (path.startsWith("/") || path.startsWith("https://")) return path;
   return `${SUPABASE_URL}/storage/v1/object/public/${SHOWCASE_BUCKET}/${path
     .split("/")
     .map(encodeURIComponent)

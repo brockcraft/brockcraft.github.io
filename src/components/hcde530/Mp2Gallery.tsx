@@ -1,6 +1,6 @@
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { supabase } from "../../lib/supabase";
+import { showcaseImageUrl, supabase } from "../../lib/supabase";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -119,6 +119,7 @@ function transformSubmission(raw: RawSubmission): Project {
 interface DbRow {
   legacy_id: string | null;
   title: string;
+  description: string | null;
   image_path: string | null;
   image_alt: string | null;
   project_url: string | null;
@@ -128,7 +129,7 @@ interface DbRow {
 async function loadFromDb(): Promise<RawSubmission[]> {
   const { data, error } = await supabase
     .from("showcase_public")
-    .select("legacy_id,title,image_path,image_alt,project_url,extra")
+    .select("legacy_id,title,description,image_path,image_alt,project_url,extra")
     .eq("course", "hcde530")
     .eq("term", "sp26")
     .eq("collection", "mp2");
@@ -139,14 +140,15 @@ async function loadFromDb(): Promise<RawSubmission[]> {
     submission_id: r.legacy_id ?? "",
     first_name: r.extra.first_name ?? "",
     last_name: r.extra.last_name ?? "",
-    problem: r.extra.problem ?? "",
+    // Students can edit the description; it starts as their problem statement.
+    problem: r.description ?? r.extra.problem ?? "",
     audience: r.extra.audience ?? "",
     data: r.extra.data ?? "",
     track: r.extra.track ?? "",
     platform: r.extra.platform ?? "",
     rationale: r.extra.rationale ?? "",
     title: r.title,
-    image: r.image_path,
+    image: showcaseImageUrl(r.image_path),
     image_alt: r.image_alt,
     project_url: r.project_url,
   }));
@@ -292,6 +294,21 @@ const CSS = `
     gap: 1rem;
     flex-wrap: wrap;
   }
+  .mp2-edit-link {
+    flex: none;
+    align-self: center;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #5B21B6;
+    text-decoration: none;
+    border: 1px solid #DDD6FE;
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+  }
+  .mp2-edit-link:hover { border-color: #7C3AED; }
+  .mp2-edit-link:focus-visible { outline: 3px solid #C4B5FD; outline-offset: 2px; }
   .mp2-header h1 {
     font-size: 1.6rem;
     font-weight: 700;
@@ -1223,6 +1240,9 @@ export default function Mp2Gallery() {
             <h1>HCDE 530 — Mini Project 2 Collection</h1>
             <p>{projects.length} projects &middot; Spring 2026</p>
           </div>
+          <a className="mp2-edit-link" href="/hcde530/edit/">
+            Edit my project
+          </a>
         </div>
 
         {!loading && !error && (
