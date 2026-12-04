@@ -1,0 +1,114 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { clients, courses, mendeleyProfile, publications, supervisions, talks } from "../data/teaching";
+
+const sections = [
+  { id: "courses", label: "Courses" },
+  { id: "publications", label: "Publications" },
+  { id: "supervision", label: "PhD supervision" },
+  { id: "talks", label: "Talks" },
+  { id: "consultancy", label: "Consultancy" },
+];
+---
+
+<SiteLayout title="Teaching & Scholarship | Brock Craft" active="teaching" description="Courses taught, selected publications, PhD supervision, invited talks and consultancy clients of Brock Craft.">
+  <div class="wrap page-head">
+    <h1>Teaching &amp; Scholarship</h1>
+    <p>Courses I have taught, selected publications, PhD supervision, invited talks and consultancy.</p>
+    <nav class="ts-jump" aria-label="On this page">
+      {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
+    </nav>
+  </div>
+
+  <div class="wrap ts">
+    <section id="courses" aria-labelledby="h-courses">
+      <h2 id="h-courses">Courses taught</h2>
+      <div class="ts-courses">
+        {courses.map((g) => (
+          <div class="ts-inst">
+            <h3>{g.institution}</h3>
+            <ul>{g.items.map((c) => <li>{c}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="publications" aria-labelledby="h-pubs">
+      <h2 id="h-pubs">Selected publications</h2>
+      <ol class="ts-pubs">
+        {publications.map((p) => (
+          <li>
+            <span class="ts-year">{p.year}</span>
+            <div>
+              <a class="ts-title" href={p.url}>{p.title}</a>
+              <span class="ts-sub">{p.authors}{p.venue && <>. <i>{p.venue}</i></>}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p><a class="ts-more" href={mendeleyProfile}>Full publication list on Mendeley &rarr;</a></p>
+    </section>
+
+    <section id="supervision" aria-labelledby="h-sup">
+      <h2 id="h-sup">PhD supervision</h2>
+      <ul class="ts-plain">
+        {supervisions.map((s) => (
+          <li>
+            {s.url ? <a href={s.url}>{s.name}</a> : s.name}
+            <span class="ts-sub">“{s.title}”</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="talks" aria-labelledby="h-talks">
+      <h2 id="h-talks">Invited talks and seminars</h2>
+      <ul class="ts-plain">
+        {talks.map((t) => (
+          <li>
+            “{t.title}”
+            <span class="ts-sub">{t.venueUrl ? <a href={t.venueUrl}>{t.venue}</a> : t.venue}, {t.date}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="consultancy" aria-labelledby="h-cons">
+      <h2 id="h-cons">Consultancy clients</h2>
+      <ul class="ts-clients">
+        {clients.map((c) => <li>{c.url ? <a href={c.url}>{c.name}</a> : c.name}</li>)}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>
+
+<style>
+  .ts-jump { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 14px; }
+  .ts-jump a { border: 1px solid var(--rule); border-radius: 999px; padding: 4px 14px; font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .ts-jump a:hover { border-color: var(--accent); color: var(--accent); }
+  .ts section { padding-top: 22px; scroll-margin-top: 12px; }
+  .ts h2 { font-size: 26px; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 12px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .ts h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+  .ts ul, .ts ol { margin: 0; padding: 0; list-style: none; }
+
+  .ts-courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px 40px; }
+  .ts-inst:first-child { grid-row: span 3; }
+  .ts-inst li { padding: 2px 0; }
+
+  .ts-pubs { max-width: 82ch; }
+  .ts-pubs li { display: grid; grid-template-columns: 3.2em 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .ts-pubs li:last-child { border-bottom: 0; }
+  .ts-year { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ts-title { font-weight: 600; text-decoration: none; }
+  .ts-title:hover { text-decoration: underline; }
+  .ts-sub { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
+  .ts-more { font-weight: 600; }
+
+  .ts-plain { max-width: 82ch; }
+  .ts-plain li { padding: 6px 0; }
+  .ts-clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 40px; }
+
+  @media (max-width: 700px) {
+    .ts-inst:first-child { grid-row: auto; }
+  }
+</style>
