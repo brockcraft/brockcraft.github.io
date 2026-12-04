@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { clients, courses, mendeleyProfile, publicationGroups } from "../data/teaching";
+import { courses, mendeleyProfile, publicationGroups } from "../data/teaching";
 
 const order = ["Journal articles", "Conference papers", "Books and chapters"];
 const groups = order.map((h) => publicationGroups.find((g) => g.heading === h)!);
@@ -10,14 +10,13 @@ const authorParts = (a: string) => a.split(/(Craft, B\.)/);
 const sections = [
   { id: "courses", label: "Courses" },
   { id: "publications", label: "Publications" },
-  { id: "consultancy", label: "Consultancy" },
 ];
 ---
 
-<SiteLayout title="Teaching & Scholarship | Brock Craft" active="teaching" description="Courses taught, publications and consultancy clients of Brock Craft.">
+<SiteLayout title="Teaching & Scholarship | Brock Craft" active="teaching" description="Courses taught and publications of Brock Craft.">
   <div class="wrap page-head">
     <h1>Teaching &amp; Scholarship</h1>
-    <p>Courses I have taught, publications and consultancy.</p>
+    <p>Courses I have taught and my publications.</p>
     <nav class="ts-jump" aria-label="On this page">
       {sections.map((s) => <a href={`#${s.id}`}>{s.label}</a>)}
     </nav>
@@ -60,12 +59,6 @@ const sections = [
       <p><a class="ts-more" href={mendeleyProfile}>More on Mendeley &rarr;</a></p>
     </section>
 
-    <section id="consultancy" aria-labelledby="h-cons">
-      <h2 id="h-cons">Consultancy clients</h2>
-      <ul class="ts-clients">
-        {clients.map((c) => <li>{c.url ? <a href={c.url}>{c.name}</a> : c.name}</li>)}
-      </ul>
-    </section>
   </div>
 </SiteLayout>
 
@@ -93,7 +86,6 @@ const sections = [
   .ts-sub { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
   .ts-more { font-weight: 600; }
 
-  .ts-clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 40px; }
 
   @media (max-width: 700px) {
     .ts-inst:first-child { grid-row: auto; }

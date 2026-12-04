@@ -126,14 +126,3 @@ export const publicationGroups: { heading: string; items: Publication[] }[] = [
 ];
 
 export const mendeleyProfile = "http://www.mendeley.com/profiles/brock-craft/";
-
-export const clients: { name: string; url?: string }[] = [
-  { name: "People’s Trust for Endangered Species", url: "https://ptes.org/" },
-  { name: "Institute of Zoology", url: "https://www.zsl.org/science" },
-  { name: "UCL Department of Epidemiology" },
-  { name: "EMCOR Group", url: "https://www.emcorgroup.com/" },
-  { name: "Johnson Controls", url: "https://www.johnsoncontrols.com/" },
-  { name: "Honeywell", url: "https://www.honeywell.com/" },
-  { name: "Method, LLC", url: "https://method.com/" },
-  { name: "Exhibit Research, LLC" },
-];
