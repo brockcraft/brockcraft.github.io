@@ -30,7 +30,7 @@ export const SHOWCASE_CSS = `
   .sc-button { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font: inherit; font-weight: 700; font-size: 0.95rem; padding: 0.65rem 1.1rem; border-radius: 999px; border: 1px solid var(--sc-border); background: #fff; color: var(--sc-text); cursor: pointer; }
   .sc-button:hover { border-color: var(--sc-accent); }
   .sc-button:focus-visible, .sc-link-button:focus-visible, .sc input:focus-visible, .sc textarea:focus-visible, .sc-cropper__frame:focus-visible { outline: 3px solid #C4B5FD; outline-offset: 2px; }
-  .sc-button--primary { background: var(--sc-accent); border-color: var(--sc-accent); color: #fff; }
+  .sc-button--primary, .sc a.sc-button--primary { background: var(--sc-accent); border-color: var(--sc-accent); color: #fff; }
   .sc-button--primary:hover { background: var(--sc-accent-dark); }
   .sc-link-button { font: inherit; background: none; border: 0; color: var(--sc-accent-dark); text-decoration: underline; cursor: pointer; padding: 0 0.25rem; margin-left: 0.5rem; }
   .sc-signed-in { font-size: 0.9rem; color: var(--sc-muted); margin: 0 0 1rem; }
