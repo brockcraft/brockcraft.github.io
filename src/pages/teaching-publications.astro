@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { courses, mendeleyProfile, publicationGroups } from "../data/teaching";
+import { courses, publicationGroups } from "../data/teaching";
 
 const order = ["Journal articles", "Conference papers", "Books and chapters"];
 const groups = order.map((h) => publicationGroups.find((g) => g.heading === h)!);
@@ -56,7 +56,6 @@ const sections = [
           </ol>
         </>
       ))}
-      <p><a class="ts-more" href={mendeleyProfile}>More on Mendeley &rarr;</a></p>
     </section>
 
   </div>
